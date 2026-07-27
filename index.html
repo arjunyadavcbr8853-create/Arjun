@@ -1,0 +1,1916 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KYRO — Luxury Redefined</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ================= TOKENS ================= */
+:root{
+  --black:#07070b;
+  --black-2:#0d0e15;
+  --panel:rgba(255,255,255,0.045);
+  --panel-strong:rgba(255,255,255,0.08);
+  --border:rgba(255,255,255,0.09);
+  --white:#f6f5f2;
+  --dim:#a7a8b3;
+  --dimmer:#6c6d78;
+  --blue:#3b6bf6;
+  --blue-2:#7ea1ff;
+  --blue-deep:#0f1c47;
+  --gold:#d4af37;
+  --gold-2:#f3d78a;
+  --gold-dim:#8a7433;
+  --danger:#e5566b;
+  --success:#3fce8f;
+  --radius:16px;
+  --radius-sm:10px;
+  --font-display:'Cormorant Garamond', serif;
+  --font-body:'Manrope', sans-serif;
+  --font-mono:'JetBrains Mono', monospace;
+  --shadow-gold: 0 0 0 1px rgba(212,175,55,0.25), 0 8px 32px rgba(212,175,55,0.08);
+  --shadow-blue: 0 0 0 1px rgba(59,107,246,0.25), 0 8px 32px rgba(59,107,246,0.1);
+  --bg:var(--black);
+  --bg-2:var(--black-2);
+  --text:var(--white);
+  --text-dim:var(--dim);
+}
+html[data-theme="light"]{
+  --bg:#f4f3ef;
+  --bg-2:#ffffff;
+  --text:#0e0e12;
+  --text-dim:#54545e;
+  --panel:rgba(10,10,20,0.04);
+  --panel-strong:rgba(10,10,20,0.07);
+  --border:rgba(10,10,20,0.1);
+  --dimmer:#8a8a94;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font-body);
+  min-height:100vh;
+  overflow-x:hidden;
+  transition:background .4s ease, color .4s ease;
+}
+img{max-width:100%; display:block;}
+a{color:inherit; text-decoration:none;}
+button{font-family:inherit; cursor:pointer; border:none; background:none; color:inherit;}
+input,select,textarea{font-family:inherit; color:inherit; background:none; border:none; outline:none;}
+::selection{background:var(--gold); color:#000;}
+.serif{font-family:var(--font-display);}
+.mono{font-family:var(--font-mono);}
+
+/* scrollbar */
+::-webkit-scrollbar{width:9px; height:9px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--gold-dim), var(--gold)); border-radius:10px;}
+
+/* ================= UTIL ================= */
+.container{max-width:1320px; margin:0 auto; padding:0 28px;}
+.glass{
+  background:var(--panel);
+  border:1px solid var(--border);
+  backdrop-filter:blur(18px) saturate(140%);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);
+  border-radius:var(--radius);
+}
+.glass-strong{
+  background:var(--panel-strong);
+  border:1px solid var(--border);
+  backdrop-filter:blur(24px) saturate(160%);
+  -webkit-backdrop-filter:blur(24px) saturate(160%);
+  border-radius:var(--radius);
+}
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  padding:14px 30px; border-radius:999px; font-size:13px; letter-spacing:.14em;
+  text-transform:uppercase; font-weight:600; transition:all .35s cubic-bezier(.2,.8,.2,1);
+  cursor:pointer; white-space:nowrap; border:1px solid transparent;
+}
+.btn-gold{
+  background:linear-gradient(135deg,var(--gold-2),var(--gold) 60%,var(--gold-dim));
+  color:#12100a; box-shadow:0 4px 20px rgba(212,175,55,0.25);
+}
+.btn-gold:hover{transform:translateY(-2px); box-shadow:0 10px 30px rgba(212,175,55,0.4);}
+.btn-outline{
+  border:1px solid var(--border); color:var(--text); background:var(--panel);
+}
+.btn-outline:hover{border-color:var(--gold); color:var(--gold);}
+.btn-blue{ background:linear-gradient(135deg,var(--blue-2),var(--blue)); color:#fff; box-shadow:0 4px 20px rgba(59,107,246,0.3);}
+.btn-blue:hover{transform:translateY(-2px); box-shadow:0 10px 30px rgba(59,107,246,0.45);}
+.btn-ghost{color:var(--text-dim); padding:10px 16px;}
+.btn-ghost:hover{color:var(--gold);}
+.btn-sm{padding:9px 18px; font-size:11px;}
+.btn-full{width:100%;}
+.btn:disabled{opacity:.4; cursor:not-allowed; transform:none !important;}
+.pill{display:inline-flex; align-items:center; gap:6px; padding:5px 12px; border-radius:999px; font-size:10px; letter-spacing:.1em; text-transform:uppercase; font-weight:700;}
+.pill-gold{background:rgba(212,175,55,.15); color:var(--gold-2); border:1px solid rgba(212,175,55,.35);}
+.pill-blue{background:rgba(59,107,246,.15); color:var(--blue-2); border:1px solid rgba(59,107,246,.35);}
+.pill-danger{background:rgba(229,86,107,.15); color:#ff8a9a; border:1px solid rgba(229,86,107,.35);}
+.eyebrow{font-size:11px; letter-spacing:.3em; text-transform:uppercase; color:var(--gold); font-weight:700;}
+.hr{height:1px; background:linear-gradient(90deg,transparent,var(--border),transparent); border:none; margin:32px 0;}
+.grid{display:grid; gap:26px;}
+.g4{grid-template-columns:repeat(4,1fr);}
+.g3{grid-template-columns:repeat(3,1fr);}
+.g2{grid-template-columns:repeat(2,1fr);}
+@media(max-width:1080px){.g4{grid-template-columns:repeat(3,1fr);} }
+@media(max-width:760px){.g4,.g3,.g2{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:520px){.g4,.g3,.g2{grid-template-columns:repeat(1,1fr);}}
+
+.reveal{opacity:0; transform:translateY(28px); transition:opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1);}
+.reveal.in{opacity:1; transform:translateY(0);}
+
+/* ================= LOADER ================= */
+#loader{
+  position:fixed; inset:0; z-index:9999; background:radial-gradient(ellipse at center, #0c0e18 0%, #050508 70%);
+  display:flex; align-items:center; justify-content:center; flex-direction:column;
+  transition:opacity .9s ease, visibility .9s ease;
+}
+#loader.hide{opacity:0; visibility:hidden; pointer-events:none;}
+.loader-ring{
+  position:relative; width:170px; height:170px; margin-bottom:38px;
+}
+.loader-ring::before,.loader-ring::after{
+  content:''; position:absolute; inset:0; border-radius:50%;
+  border:1px solid transparent;
+}
+.loader-ring::before{
+  border-top:1.5px solid var(--gold); border-right:1.5px solid rgba(212,175,55,.2);
+  animation:spin 2.6s linear infinite;
+  box-shadow:0 0 24px rgba(212,175,55,.55);
+}
+.loader-ring::after{
+  inset:14px; border-bottom:1.5px solid var(--blue-2); border-left:1.5px solid rgba(59,107,246,.15);
+  animation:spin 3.4s linear infinite reverse;
+  box-shadow:0 0 20px rgba(59,107,246,.5);
+}
+.loader-core{
+  position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  font-family:var(--font-display); font-size:34px; letter-spacing:.12em; font-weight:600;
+  color:var(--white); text-shadow:0 0 22px rgba(212,175,55,.7);
+  animation:pulseGlow 2.2s ease-in-out infinite;
+}
+@keyframes spin{to{transform:rotate(360deg);}}
+@keyframes pulseGlow{
+  0%,100%{text-shadow:0 0 14px rgba(212,175,55,.5);}
+  50%{text-shadow:0 0 30px rgba(212,175,55,.95), 0 0 50px rgba(59,107,246,.4);}
+}
+.loader-name{
+  font-family:var(--font-display); font-size:26px; letter-spacing:.08em; font-style:italic;
+  color:var(--gold-2); text-align:center; opacity:0; animation:fadeUp 1.2s ease .3s forwards;
+  text-shadow:0 0 20px rgba(212,175,55,.4);
+}
+.loader-sub{
+  margin-top:14px; font-size:12px; letter-spacing:.4em; text-transform:uppercase; color:var(--dim);
+  opacity:0; animation:fadeUp 1.2s ease .8s forwards;
+}
+@keyframes fadeUp{from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:translateY(0);}}
+.loader-bar{ width:220px; height:1px; background:var(--border); margin-top:34px; position:relative; overflow:hidden; opacity:0; animation:fadeUp 1s ease 1.1s forwards;}
+.loader-bar span{ position:absolute; inset:0; width:0%; background:linear-gradient(90deg,var(--gold),var(--blue-2)); animation:loadBar 3.9s cubic-bezier(.4,0,.2,1) forwards;}
+@keyframes loadBar{ to{width:100%;} }
+
+/* ================= APP ENTRANCE ================= */
+#app{opacity:0;}
+#app.enter{animation:appIn 1.1s cubic-bezier(.2,.8,.2,1) forwards;}
+@keyframes appIn{from{opacity:0; transform:translateY(18px);} to{opacity:1; transform:translateY(0);}}
+
+/* ================= HEADER ================= */
+header.site{
+  position:sticky; top:0; z-index:500; padding:16px 0;
+  background:rgba(7,7,11,0.6); backdrop-filter:blur(20px) saturate(140%); -webkit-backdrop-filter:blur(20px) saturate(140%);
+  border-bottom:1px solid var(--border);
+  transition:background .4s;
+}
+html[data-theme="light"] header.site{background:rgba(244,243,239,0.72);}
+.nav-row{display:flex; align-items:center; justify-content:space-between; gap:24px;}
+.logo{font-family:var(--font-display); font-size:28px; font-weight:700; letter-spacing:.14em; display:flex; align-items:center; gap:8px;}
+.logo .dot{color:var(--gold); text-shadow:0 0 12px rgba(212,175,55,.8);}
+nav.links{display:flex; gap:26px; align-items:center;}
+nav.links a{font-size:12.5px; letter-spacing:.06em; text-transform:uppercase; font-weight:600; color:var(--text-dim); transition:color .25s, text-shadow .25s; position:relative; padding:4px 0;}
+nav.links a:after{content:''; position:absolute; left:0; bottom:-4px; width:0; height:1px; background:var(--gold); transition:width .3s;}
+nav.links a:hover, nav.links a.active{color:var(--text);}
+nav.links a:hover:after, nav.links a.active:after{width:100%;}
+.nav-icons{display:flex; align-items:center; gap:6px;}
+.icon-btn{position:relative; width:40px; height:40px; display:flex; align-items:center; justify-content:center; border-radius:50%; font-size:17px; transition:background .25s, transform .25s;}
+.icon-btn:hover{background:var(--panel); transform:translateY(-1px);}
+.badge{position:absolute; top:2px; right:2px; background:var(--gold); color:#100e08; font-size:9px; font-weight:800; width:16px; height:16px; border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow:0 0 6px rgba(212,175,55,.7);}
+.mobile-toggle{display:none;}
+@media(max-width:980px){
+  nav.links{display:none;}
+  .mobile-toggle{display:flex;}
+}
+
+/* mobile drawer nav */
+#mobileNav{position:fixed; inset:0; z-index:900; background:rgba(5,5,9,.7); backdrop-filter:blur(6px); display:none;}
+#mobileNav.open{display:block;}
+#mobileNav .panel{position:absolute; top:0; right:0; width:78%; max-width:340px; height:100%; background:var(--bg-2); border-left:1px solid var(--border); padding:26px 22px; overflow-y:auto;}
+#mobileNav a{display:block; padding:13px 4px; border-bottom:1px solid var(--border); font-size:14px; letter-spacing:.04em; text-transform:uppercase; font-weight:600; color:var(--text-dim);}
+#mobileNav a:hover{color:var(--gold);}
+
+/* ================= HERO ================= */
+.hero{position:relative; padding:110px 0 90px; overflow:hidden;}
+.hero-glow{position:absolute; width:640px; height:640px; border-radius:50%; top:-260px; right:-180px; background:radial-gradient(circle, rgba(59,107,246,.18), transparent 70%); filter:blur(10px); pointer-events:none;}
+.hero-glow2{position:absolute; width:480px; height:480px; border-radius:50%; bottom:-220px; left:-160px; background:radial-gradient(circle, rgba(212,175,55,.14), transparent 70%); filter:blur(10px); pointer-events:none;}
+.hero-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:60px; align-items:center; position:relative;}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;}}
+.hero h1{font-family:var(--font-display); font-size:clamp(42px,6vw,74px); line-height:1.02; font-weight:600; margin:18px 0 22px;}
+.hero h1 em{font-style:italic; background:linear-gradient(120deg,var(--gold-2),var(--gold) 45%,var(--blue-2)); -webkit-background-clip:text; background-clip:text; color:transparent;}
+.hero p{color:var(--text-dim); font-size:16px; max-width:480px; line-height:1.7; margin-bottom:34px;}
+.hero-actions{display:flex; gap:16px; flex-wrap:wrap;}
+.hero-stats{display:flex; gap:36px; margin-top:52px;}
+.hero-stats div b{display:block; font-family:var(--font-display); font-size:28px; color:var(--gold-2);}
+.hero-stats div span{font-size:11px; text-transform:uppercase; letter-spacing:.12em; color:var(--dimmer);}
+.hero-visual{position:relative; aspect-ratio:1/1.05; border-radius:26px; overflow:hidden; border:1px solid var(--border); box-shadow:var(--shadow-gold);}
+.hero-visual img{width:100%; height:100%; object-fit:cover;}
+.hero-visual .tag{position:absolute; bottom:22px; left:22px; padding:14px 18px;}
+.float-card{position:absolute; top:26px; right:-14px; padding:14px 18px; animation:floaty 4.5s ease-in-out infinite;}
+@keyframes floaty{0%,100%{transform:translateY(0);} 50%{transform:translateY(-14px);}}
+
+/* ================= SECTIONS ================= */
+section{padding:70px 0;}
+.section-head{display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:38px; gap:20px; flex-wrap:wrap;}
+.section-head h2{font-family:var(--font-display); font-size:clamp(30px,3.4vw,44px); font-weight:600;}
+.section-head p{color:var(--text-dim); max-width:440px; margin-top:8px; font-size:14.5px; line-height:1.6;}
+
+/* product card */
+.pcard{position:relative; border-radius:var(--radius); overflow:hidden; background:var(--panel); border:1px solid var(--border); transition:transform .4s cubic-bezier(.2,.8,.2,1), box-shadow .4s, border-color .4s; display:flex; flex-direction:column;}
+.pcard:hover{transform:translateY(-8px); box-shadow:0 18px 40px rgba(0,0,0,.35), var(--shadow-gold); border-color:rgba(212,175,55,.3);}
+.pcard .imgwrap{position:relative; aspect-ratio:1/1.1; overflow:hidden; cursor:pointer;}
+.pcard .imgwrap img{width:100%; height:100%; object-fit:cover; transition:transform .6s ease;}
+.pcard:hover .imgwrap img{transform:scale(1.08);}
+.pcard .tags{position:absolute; top:12px; left:12px; display:flex; flex-direction:column; gap:6px;}
+.pcard .wish{position:absolute; top:10px; right:10px; width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:16px; z-index:2; transition:transform .25s, background .25s;}
+.pcard .wish.active{color:var(--gold); text-shadow:0 0 10px rgba(212,175,55,.7);}
+.pcard .wish:hover{transform:scale(1.15);}
+.pcard .body{padding:18px 18px 20px; display:flex; flex-direction:column; gap:6px; flex:1;}
+.pcard .cat{font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--dimmer);}
+.pcard .name{font-family:var(--font-display); font-size:19px; font-weight:600; line-height:1.25;}
+.pcard .rating{display:flex; align-items:center; gap:6px; font-size:12px; color:var(--dim);}
+.pcard .price-row{display:flex; align-items:baseline; gap:9px; margin-top:6px;}
+.pcard .price{font-family:var(--font-mono); font-size:17px; color:var(--gold-2); font-weight:600;}
+.pcard .orig{font-family:var(--font-mono); font-size:12.5px; color:var(--dimmer); text-decoration:line-through;}
+.pcard .cta-row{display:flex; gap:8px; margin-top:12px;}
+.stars{color:var(--gold); letter-spacing:1px;}
+
+/* ================= FOOTER ================= */
+footer{border-top:1px solid var(--border); padding:70px 0 30px; margin-top:60px; background:var(--bg-2);}
+.footer-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr 1.2fr; gap:40px;}
+@media(max-width:900px){.footer-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:520px){.footer-grid{grid-template-columns:1fr;}}
+.footer-grid h4{font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); margin-bottom:16px;}
+.footer-grid a{display:block; font-size:13.5px; color:var(--text-dim); margin-bottom:10px; transition:color .2s;}
+.footer-grid a:hover{color:var(--gold-2);}
+.newsletter-box{display:flex; gap:0; border-radius:999px; overflow:hidden; margin-top:10px;}
+.newsletter-box input{flex:1; padding:13px 16px; font-size:13px;}
+.social-row{display:flex; gap:10px; margin-top:16px;}
+.social-row a{width:38px; height:38px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:15px;}
+.footer-bottom{display:flex; justify-content:space-between; align-items:center; margin-top:50px; padding-top:24px; border-top:1px solid var(--border); font-size:12px; color:var(--dimmer); flex-wrap:wrap; gap:12px;}
+
+/* ================= CART DRAWER ================= */
+#cartDrawer{position:fixed; top:0; right:0; height:100%; width:420px; max-width:92vw; z-index:1000; transform:translateX(100%); transition:transform .5s cubic-bezier(.2,.8,.2,1); display:flex; flex-direction:column; background:var(--bg-2); border-left:1px solid var(--border);}
+#cartDrawer.open{transform:translateX(0);}
+#cartOverlay{position:fixed; inset:0; background:rgba(0,0,0,.55); z-index:999; opacity:0; pointer-events:none; transition:opacity .4s;}
+#cartOverlay.open{opacity:1; pointer-events:all;}
+.cart-head{display:flex; justify-content:space-between; align-items:center; padding:22px 24px; border-bottom:1px solid var(--border);}
+.cart-items{flex:1; overflow-y:auto; padding:16px 20px;}
+.cart-row{display:flex; gap:14px; padding:14px 0; border-bottom:1px solid var(--border);}
+.cart-row img{width:72px; height:80px; object-fit:cover; border-radius:10px;}
+.cart-row .meta{flex:1;}
+.cart-row .meta .name{font-family:var(--font-display); font-size:15.5px; font-weight:600;}
+.cart-row .meta .opts{font-size:11px; color:var(--dimmer); margin:4px 0;}
+.qty-box{display:inline-flex; align-items:center; border:1px solid var(--border); border-radius:999px; overflow:hidden;}
+.qty-box button{width:26px; height:26px; font-size:14px;}
+.qty-box span{padding:0 10px; font-family:var(--font-mono); font-size:13px;}
+.cart-foot{padding:20px 24px; border-top:1px solid var(--border);}
+.row-between{display:flex; justify-content:space-between; align-items:center; font-size:13.5px; margin-bottom:8px; color:var(--text-dim);}
+.row-between b{color:var(--text); font-family:var(--font-mono);}
+
+/* ================= MODALS / TOAST ================= */
+#modalRoot{position:fixed; inset:0; z-index:2000; display:none; align-items:center; justify-content:center; padding:20px;}
+#modalRoot.open{display:flex;}
+#modalOverlay{position:fixed; inset:0; background:rgba(0,0,0,.6); backdrop-filter:blur(4px);}
+.modal-box{position:relative; width:420px; max-width:100%; max-height:88vh; overflow-y:auto; padding:36px 32px; animation:modalIn .4s cubic-bezier(.2,.8,.2,1);}
+@keyframes modalIn{from{opacity:0; transform:translateY(16px) scale(.98);} to{opacity:1; transform:translateY(0) scale(1);}}
+.modal-box.wide{width:900px;}
+.modal-close{position:absolute; top:16px; right:18px; font-size:20px; color:var(--dimmer);}
+.field{margin-bottom:16px;}
+.field label{display:block; font-size:11px; text-transform:uppercase; letter-spacing:.1em; color:var(--dimmer); margin-bottom:7px;}
+.field input, .field select, .field textarea{width:100%; padding:12px 14px; border:1px solid var(--border); border-radius:var(--radius-sm); background:var(--panel); font-size:14px;}
+.field input:focus, .field select:focus, .field textarea:focus{border-color:var(--gold);}
+
+#toastBox{position:fixed; bottom:26px; left:50%; transform:translateX(-50%); z-index:3000; display:flex; flex-direction:column; gap:10px; align-items:center;}
+.toast{padding:13px 22px; border-radius:999px; font-size:13px; font-weight:600; box-shadow:0 10px 30px rgba(0,0,0,.4); animation:toastIn .35s ease, toastOut .4s ease 2.6s forwards;}
+@keyframes toastIn{from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:translateY(0);}}
+@keyframes toastOut{to{opacity:0; transform:translateY(-8px);}}
+
+/* misc components reused across pages */
+.page-hero{padding:60px 0 30px; text-align:center;}
+.page-hero h1{font-family:var(--font-display); font-size:clamp(34px,4.5vw,52px); font-weight:600; margin-top:10px;}
+.breadcrumb{font-size:12px; color:var(--dimmer); margin-top:10px;}
+.breadcrumb a:hover{color:var(--gold);}
+.tabs{display:flex; gap:6px; border-bottom:1px solid var(--border); margin-bottom:30px; flex-wrap:wrap;}
+.tab-btn{padding:12px 20px; font-size:12.5px; letter-spacing:.06em; text-transform:uppercase; font-weight:700; color:var(--dimmer); border-bottom:2px solid transparent; margin-bottom:-1px;}
+.tab-btn.active{color:var(--gold); border-color:var(--gold);}
+table{width:100%; border-collapse:collapse; font-size:13.5px;}
+table th{text-align:left; padding:12px 14px; font-size:10.5px; text-transform:uppercase; letter-spacing:.1em; color:var(--dimmer); border-bottom:1px solid var(--border);}
+table td{padding:14px; border-bottom:1px solid var(--border); vertical-align:middle;}
+table tr:hover td{background:var(--panel);}
+.status-dot{display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; text-transform:uppercase;}
+.status-dot::before{content:''; width:7px; height:7px; border-radius:50%; background:currentColor;}
+.empty-state{text-align:center; padding:80px 20px; color:var(--dimmer);}
+.empty-state .big{font-size:52px; margin-bottom:14px;}
+.form-2col{display:grid; grid-template-columns:1fr 1fr; gap:0 16px;}
+@media(max-width:600px){.form-2col{grid-template-columns:1fr;}}
+.swatch{width:26px; height:26px; border-radius:50%; border:2px solid transparent; cursor:pointer; transition:transform .2s;}
+.swatch.active{border-color:var(--gold); transform:scale(1.15);}
+.size-opt{padding:9px 15px; border:1px solid var(--border); border-radius:8px; font-size:12.5px; cursor:pointer; transition:all .2s;}
+.size-opt.active{border-color:var(--gold); color:var(--gold); background:rgba(212,175,55,.08);}
+.progress-steps{display:flex; justify-content:space-between; margin-bottom:44px; position:relative;}
+.progress-steps::before{content:''; position:absolute; top:16px; left:0; right:0; height:1px; background:var(--border); z-index:0;}
+.pstep{position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; gap:8px; flex:1;}
+.pstep .circ{width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:var(--bg-2); border:1px solid var(--border); font-size:13px; font-weight:700;}
+.pstep.active .circ{border-color:var(--gold); color:var(--gold); box-shadow:0 0 14px rgba(212,175,55,.4);}
+.pstep.done .circ{background:var(--gold); color:#100e08; border-color:var(--gold);}
+.pstep span{font-size:10.5px; text-transform:uppercase; letter-spacing:.08em; color:var(--dimmer);}
+.pstep.active span{color:var(--text);}
+.pay-opt{display:flex; align-items:center; gap:14px; padding:16px 18px; border:1px solid var(--border); border-radius:var(--radius-sm); margin-bottom:12px; cursor:pointer; transition:all .2s;}
+.pay-opt.active{border-color:var(--gold); background:rgba(212,175,55,.06);}
+.pay-opt .radio{width:18px; height:18px; border-radius:50%; border:1.5px solid var(--border); display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+.pay-opt.active .radio{border-color:var(--gold);}
+.pay-opt.active .radio::after{content:''; width:9px; height:9px; border-radius:50%; background:var(--gold);}
+.zoom-box{position:relative; overflow:hidden; border-radius:var(--radius); cursor:zoom-in; border:1px solid var(--border);}
+.zoom-box img{transition:transform .1s ease-out;}
+.thumb-row{display:flex; gap:10px; margin-top:12px;}
+.thumb{width:70px; height:78px; border-radius:8px; overflow:hidden; border:1.5px solid var(--border); cursor:pointer; opacity:.6; transition:all .2s;}
+.thumb.active{opacity:1; border-color:var(--gold);}
+.star-input{display:flex; gap:4px; font-size:22px; cursor:pointer;}
+.star-input span{color:var(--border);}
+.star-input span.on{color:var(--gold);}
+.review-item{padding:18px 0; border-bottom:1px solid var(--border);}
+.avatar{width:38px; height:38px; border-radius:50%; background:linear-gradient(135deg,var(--gold),var(--blue)); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:14px; color:#fff;}
+.chip{display:inline-block; padding:7px 14px; border:1px solid var(--border); border-radius:999px; font-size:12px; margin:4px 6px 0 0; transition:all .2s;}
+.chip:hover, .chip.active{border-color:var(--gold); color:var(--gold);}
+.faq-item{border-bottom:1px solid var(--border);}
+.faq-q{padding:20px 4px; display:flex; justify-content:space-between; align-items:center; cursor:pointer; font-weight:600; font-size:15px;}
+.faq-a{max-height:0; overflow:hidden; transition:max-height .35s ease; color:var(--text-dim); font-size:14px; line-height:1.7;}
+.faq-item.open .faq-a{max-height:300px; padding-bottom:20px;}
+.faq-item.open .faq-q .chev{transform:rotate(180deg);}
+.chev{transition:transform .3s; color:var(--gold);}
+.stat-card{padding:24px; text-align:left;}
+.stat-card .n{font-family:var(--font-display); font-size:32px; color:var(--gold-2); font-weight:700;}
+.stat-card .l{font-size:11px; text-transform:uppercase; letter-spacing:.1em; color:var(--dimmer); margin-top:4px;}
+input[type=range]{-webkit-appearance:none; height:3px; background:var(--border); border-radius:3px;}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none; width:15px; height:15px; border-radius:50%; background:var(--gold); cursor:pointer; box-shadow:0 0 8px rgba(212,175,55,.6);}
+.theme-toggle{display:flex; align-items:center; gap:6px; padding:5px; border-radius:999px; border:1px solid var(--border); background:var(--panel);}
+.theme-toggle button{width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:13px;}
+.theme-toggle button.active{background:linear-gradient(135deg,var(--gold-2),var(--gold)); color:#100e08;}
+::placeholder{color:var(--dimmer);}
+.link-btn{color:var(--gold-2); font-weight:600; font-size:13px;}
+.link-btn:hover{text-decoration:underline;}
+.coupon-card{position:relative; padding:20px; border:1px dashed var(--border); border-radius:var(--radius); overflow:hidden;}
+.coupon-card::before{content:''; position:absolute; top:-1px; left:70px; width:1px; height:calc(100% + 2px); border-left:2px dashed var(--border);}
+.spinner{width:16px; height:16px; border:2px solid rgba(255,255,255,.25); border-top-color:#fff; border-radius:50%; animation:spin 0.7s linear infinite; display:inline-block;}
+</style>
+</head>
+<body>
+
+<!-- ================= LOADER ================= -->
+<div id="loader">
+  <div class="loader-ring"><div class="loader-core">K</div></div>
+  <div class="loader-name">✨ Arjun Raoshab ✨</div>
+  <div class="loader-sub">Welcome to KYRO</div>
+  <div class="loader-bar"><span></span></div>
+</div>
+
+<!-- ================= APP ================= -->
+<div id="app">
+
+  <header class="site">
+    <div class="container nav-row">
+      <a href="#/" class="logo">KYR<span class="dot">O</span></a>
+      <nav class="links" id="navLinks">
+        <a href="#/" data-route="/">Home</a>
+        <a href="#/shop" data-route="/shop">Shop</a>
+        <a href="#/category" data-route="/category">Categories</a>
+        <a href="#/trending" data-route="/trending">Trending</a>
+        <a href="#/new-arrivals" data-route="/new-arrivals">New</a>
+        <a href="#/deals" data-route="/deals">Deals</a>
+        <a href="#/about" data-route="/about">About</a>
+        <a href="#/contact" data-route="/contact">Contact</a>
+      </nav>
+      <div class="nav-icons">
+        <button class="icon-btn" data-action="open-search" title="Smart Search">🔍</button>
+        <button class="icon-btn" data-action="go" data-route="/wishlist" title="Wishlist">❤️<span class="badge" id="wishBadge" style="display:none">0</span></button>
+        <button class="icon-btn" data-action="toggle-cart" title="Cart">🛒<span class="badge" id="cartBadge" style="display:none">0</span></button>
+        <button class="icon-btn" data-action="account-menu" title="Account">👤</button>
+        <button class="icon-btn" id="mobileBtn" data-action="toggle-mobile" title="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="pageContent"></main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#/" class="logo" style="font-size:24px;">KYR<span class="dot">O</span></a>
+          <p style="color:var(--text-dim); font-size:13.5px; margin-top:14px; line-height:1.7; max-width:280px;">Curated luxury for those who notice detail. Timepieces, leather, and objects made to outlast trend.</p>
+          <div class="newsletter-box glass">
+            <input type="email" id="newsletterEmail" placeholder="Your email for private drops">
+            <button class="btn btn-gold btn-sm" style="border-radius:0;" data-action="subscribe">Join</button>
+          </div>
+          <div class="social-row">
+            <a href="#" class="glass icon-btn">𝕏</a>
+            <a href="#" class="glass icon-btn">◎</a>
+            <a href="#" class="glass icon-btn">in</a>
+            <a href="#" class="glass icon-btn">▶</a>
+          </div>
+        </div>
+        <div>
+          <h4>Shop</h4>
+          <a href="#/shop" data-route>All Products</a>
+          <a href="#/trending" data-route>Trending</a>
+          <a href="#/new-arrivals" data-route>New Arrivals</a>
+          <a href="#/deals" data-route>Best Deals</a>
+          <a href="#/category" data-route>Categories</a>
+        </div>
+        <div>
+          <h4>Account</h4>
+          <a href="#/dashboard" data-route>Dashboard</a>
+          <a href="#/wishlist" data-route>Wishlist</a>
+          <a href="#/track-order" data-route>Track Order</a>
+          <a href="#/cart" data-route>Cart</a>
+          <a href="#/admin" data-route>Admin Portal</a>
+        </div>
+        <div>
+          <h4>Support</h4>
+          <a href="#/contact" data-route>Contact Us</a>
+          <a href="#/faq" data-route>FAQ</a>
+          <a href="#/privacy" data-route>Privacy Policy</a>
+          <a href="#/terms" data-route>Terms &amp; Conditions</a>
+        </div>
+        <div>
+          <h4>Concierge</h4>
+          <p style="font-size:13px; color:var(--text-dim); margin-bottom:8px;">+1 (800) 555-KYRO</p>
+          <p style="font-size:13px; color:var(--text-dim); margin-bottom:16px;">concierge@kyro.com</p>
+          <div class="theme-toggle" id="themeToggle">
+            <button data-theme-btn="dark">🌙</button>
+            <button data-theme-btn="light">☀️</button>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 KYRO Atelier. All rights reserved.</span>
+        <span>Designed with 🖤 · Demo storefront — no real payments processed</span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- mobile nav -->
+<div id="mobileNav">
+  <div class="panel">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+      <span class="logo">KYR<span class="dot">O</span></span>
+      <button data-action="toggle-mobile" style="font-size:22px;">✕</button>
+    </div>
+    <a href="#/" data-route>🏠 Home</a>
+    <a href="#/shop" data-route>🛍 Shop</a>
+    <a href="#/category" data-route>📂 Categories</a>
+    <a href="#/trending" data-route>🔥 Trending</a>
+    <a href="#/new-arrivals" data-route>🆕 New Arrivals</a>
+    <a href="#/deals" data-route>💰 Best Deals</a>
+    <a href="#/wishlist" data-route>❤️ Wishlist</a>
+    <a href="#/cart" data-route>🛒 Cart</a>
+    <a href="#/track-order" data-route>📦 Track Order</a>
+    <a href="#/dashboard" data-route>👤 Dashboard</a>
+    <a href="#/about" data-route>ℹ About</a>
+    <a href="#/contact" data-route>📞 Contact</a>
+    <a href="#/faq" data-route>❓ FAQ</a>
+  </div>
+</div>
+
+<!-- cart drawer -->
+<div id="cartOverlay" data-action="toggle-cart"></div>
+<div id="cartDrawer" class="glass-strong">
+  <div class="cart-head">
+    <strong style="font-family:var(--font-display); font-size:19px;">Your Bag</strong>
+    <button data-action="toggle-cart" style="font-size:20px;">✕</button>
+  </div>
+  <div class="cart-items" id="cartItemsBox"></div>
+  <div class="cart-foot" id="cartFootBox"></div>
+</div>
+
+<!-- modal root -->
+<div id="modalRoot">
+  <div id="modalOverlay" data-action="close-modal"></div>
+  <div class="modal-box glass-strong" id="modalBox"></div>
+</div>
+
+<div id="toastBox"></div>
+
+<script>
+/* ======================================================================
+   KYRO — mock data
+====================================================================== */
+let CATEGORIES = [
+  {id:'watches', name:'Timepieces', emoji:'⌚', img:'https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=600'},
+  {id:'bags', name:'Leather Goods', emoji:'👜', img:'https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600'},
+  {id:'sneakers', name:'Footwear', emoji:'👟', img:'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=600'},
+  {id:'apparel', name:'Apparel', emoji:'🧥', img:'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600'},
+  {id:'jewelry', name:'Jewelry', emoji:'💍', img:'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=600'},
+  {id:'accessories', name:'Accessories', emoji:'🕶', img:'https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=600'},
+];
+
+let PRODUCTS = [
+  {id:'p1', name:'Aurelia Chronograph', category:'watches', price:1249, orig:1499, stock:8, tags:['trending','deal'],
+   images:['https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=900','https://images.unsplash.com/photo-1533139502658-0198f920d8e8?w=900','https://images.unsplash.com/photo-1587836374828-4dbafa94cf0e?w=900'],
+   colors:['#111','#c9a227'], sizes:['One Size'], desc:'A hand-assembled automatic chronograph with a sapphire caseback and champagne dial, cased in brushed 316L steel.',
+   reviews:[{user:'Marcus H.',rating:5,comment:'Exceptional finishing, the dial catches light beautifully.',date:'2026-06-02'},{user:'Elena V.',rating:4,comment:'Gorgeous piece, strap runs slightly large.',date:'2026-05-18'}]},
+  {id:'p2', name:'Noir Structured Tote', category:'bags', price:890, orig:890, stock:14, tags:['new'],
+   images:['https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=900','https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=900','https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=900'],
+   colors:['#111','#5a3a22','#c9a227'], sizes:['One Size'], desc:'Full-grain calfskin tote with a hand-painted edge and brushed gold hardware. Interior zip and phone pocket.',
+   reviews:[{user:'Priya S.',rating:5,comment:'Structured yet soft, holds shape all day.',date:'2026-04-11'}]},
+  {id:'p3', name:'Aria Court Sneaker', category:'sneakers', price:410, orig:520, stock:22, tags:['deal','trending'],
+   images:['https://images.unsplash.com/photo-1549298916-b41d501d3772?w=900','https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=900','https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=900'],
+   colors:['#fff','#111','#3b6bf6'], sizes:['UK6','UK7','UK8','UK9','UK10'], desc:'Nappa leather court sneaker with a gold foil heel tab and cushioned latex sole unit.',
+   reviews:[{user:'Dev K.',rating:4,comment:'True to size, sole is very comfortable.',date:'2026-06-10'},{user:'Anya R.',rating:5,comment:'Love the blue colourway.',date:'2026-06-20'}]},
+  {id:'p4', name:'Kashmir Wool Overcoat', category:'apparel', price:1680, orig:1680, stock:6, tags:['new'],
+   images:['https://images.unsplash.com/photo-1551028719-00167b16eac5?w=900','https://images.unsplash.com/photo-1520975954732-35dd22299614?w=900','https://images.unsplash.com/photo-1544022613-e87ca75a784a?w=900'],
+   colors:['#1c1c22','#7a7a7a'], sizes:['S','M','L','XL'], desc:'A double-breasted overcoat cut from 100% Kashmir wool, fully canvassed with horn buttons.',
+   reviews:[{user:'Owen T.',rating:5,comment:'Feels like it will outlive me. Impeccable drape.',date:'2026-03-29'}]},
+  {id:'p5', name:'Solstice Diamond Band', category:'jewelry', price:2350, orig:2650, stock:4, tags:['deal'],
+   images:['https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=900','https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=900','https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=900'],
+   colors:['#e8c98a','#d9d9d9'], sizes:['5','6','7','8'], desc:'18k gold band set with a continuous line of conflict-free brilliant-cut diamonds, 1.2ct total.',
+   reviews:[{user:'Sofia M.',rating:5,comment:'Stunning under any light. Worth every penny.',date:'2026-05-02'}]},
+  {id:'p6', name:'Meridian Sunglasses', category:'accessories', price:295, orig:295, stock:30, tags:['trending'],
+   images:['https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=900','https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=900','https://images.unsplash.com/photo-1473496169904-658ba7c44d8a?w=900'],
+   colors:['#111','#5a3a22'], sizes:['One Size'], desc:'Hand-polished acetate frame with polarized gradient lenses and gold-tone rivets.',
+   reviews:[{user:'Liam F.',rating:4,comment:'Lightweight and the case is beautiful too.',date:'2026-06-14'}]},
+  {id:'p7', name:'Vesper Field Watch', category:'watches', price:780, orig:780, stock:11, tags:['new'],
+   images:['https://images.unsplash.com/photo-1533139502658-0198f920d8e8?w=900','https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=900','https://images.unsplash.com/photo-1587836374828-4dbafa94cf0e?w=900'],
+   colors:['#111','#2c4a2c'], sizes:['One Size'], desc:'Titanium field watch rated to 100m, with a Swiss quartz movement and NATO strap.',
+   reviews:[{user:'Grace P.',rating:5,comment:'Perfect everyday piece, so light on the wrist.',date:'2026-06-01'}]},
+  {id:'p8', name:'Marlow Weekender', category:'bags', price:1120, orig:1340, stock:5, tags:['deal'],
+   images:['https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=900','https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=900','https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=900'],
+   colors:['#5a3a22','#111'], sizes:['One Size'], desc:'A weekend duffel in vegetable-tanned leather, brass hardware, and a detachable shoulder strap.',
+   reviews:[]},
+  {id:'p9', name:'Halcyon Low-Top', category:'sneakers', price:365, orig:365, stock:18, tags:['new'],
+   images:['https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=900','https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=900','https://images.unsplash.com/photo-1549298916-b41d501d3772?w=900'],
+   colors:['#fff','#c9a227'], sizes:['UK6','UK7','UK8','UK9'], desc:'Minimalist low-top in Italian suede with a gum sole and gold eyelets.',
+   reviews:[{user:'Ravi N.',rating:4,comment:'Suede feels premium, runs half size small.',date:'2026-05-27'}]},
+  {id:'p10', name:'Onyx Silk Blazer', category:'apparel', price:940, orig:1120, stock:9, tags:['trending','deal'],
+   images:['https://images.unsplash.com/photo-1520975954732-35dd22299614?w=900','https://images.unsplash.com/photo-1544022613-e87ca75a784a?w=900','https://images.unsplash.com/photo-1551028719-00167b16eac5?w=900'],
+   colors:['#111','#1c1c3a'], sizes:['S','M','L','XL'], desc:'Midnight silk-wool blazer with a satin peak lapel and interior gold monogram lining.',
+   reviews:[{user:'Nora J.',rating:5,comment:'Tailoring is immaculate.',date:'2026-06-08'}]},
+  {id:'p11', name:'Regalia Cufflinks', category:'jewelry', price:340, orig:340, stock:20, tags:[],
+   images:['https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=900','https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=900','https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=900'],
+   colors:['#e8c98a'], sizes:['One Size'], desc:'18k gold-plated cufflinks with a hand-engraved crest and onyx inlay.',
+   reviews:[]},
+  {id:'p12', name:'Aegis Leather Belt', category:'accessories', price:210, orig:210, stock:26, tags:['new'],
+   images:['https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=900','https://images.unsplash.com/photo-1473496169904-658ba7c44d8a?w=900','https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=900'],
+   colors:['#111','#5a3a22'], sizes:['32','34','36','38'], desc:'Reversible full-grain belt with a brushed gold buckle, black on one side, cognac on the other.',
+   reviews:[{user:'Theo B.',rating:5,comment:'Reversible feature is genuinely useful.',date:'2026-04-30'}]},
+  {id:'p13', name:'Empress Pearl Necklace', category:'jewelry', price:1580, orig:1850, stock:3, tags:['deal'],
+   images:['https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=900','https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=900','https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=900'],
+   colors:['#f0e6d2'], sizes:['One Size'], desc:'South Sea pearls on an 18k gold clasp, hand-strung and individually knotted.',
+   reviews:[{user:'Isabelle C.',rating:5,comment:'Heirloom quality. My mother cried when she opened it.',date:'2026-02-14'}]},
+  {id:'p14', name:'Stratus Trail Runner', category:'sneakers', price:295, orig:295, stock:16, tags:['trending'],
+   images:['https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=900','https://images.unsplash.com/photo-1549298916-b41d501d3772?w=900','https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=900'],
+   colors:['#3b6bf6','#111'], sizes:['UK7','UK8','UK9','UK10','UK11'], desc:'Engineered knit trail runner with a carbon plate and responsive foam midsole.',
+   reviews:[]},
+];
+
+let COUPONS = [
+  {code:'KYRO10', desc:'10% off your entire order', type:'percent', value:10},
+  {code:'WELCOME15', desc:'15% off for first-time members', type:'percent', value:15},
+  {code:'GOLD50', desc:'Flat $50 off orders over $400', type:'flat', value:50, min:400},
+];
+
+let USERS = [
+  {name:'Demo User', email:'demo@kyro.com', password:'demo1234', joined:'2025-11-02'}
+];
+const ADMIN_CRED = {email:'admin@kyro.com', password:'admin123'};
+
+/* ======================================================================
+   STATE  (in-memory only — resets on reload, no persistence used)
+====================================================================== */
+let state = {
+  theme:'dark',
+  route:'/',
+  params:{},
+  currentUser:null,
+  isAdmin:false,
+  cart:[],           // {id,size,color,qty,saved}
+  wishlist:[],        // product ids
+  orders:[],           // {id,items,total,status,address,payment,date}
+  notifications:[
+    {id:1, text:'Welcome to KYRO — enjoy 15% off with WELCOME15', read:false, date:'Today'},
+    {id:2, text:'Your wishlist items may sell out — Empress Pearl Necklace has 3 left', read:false, date:'2d ago'}
+  ],
+  zoomImgIndex:0,
+  productFilter:{cat:'all', sort:'featured', maxPrice:3000, search:''},
+};
+
+function fmt(n){ return '$' + Number(n).toLocaleString('en-US', {minimumFractionDigits:0}); }
+function findProduct(id){ return PRODUCTS.find(p=>p.id===id); }
+function avgRating(p){ if(!p.reviews || !p.reviews.length) return 0; return p.reviews.reduce((a,r)=>a+r.rating,0)/p.reviews.length; }
+function stars(n){ let full=Math.round(n); let s=''; for(let i=0;i<5;i++) s += i<full ? '★' : '☆'; return s; }
+function uid(prefix){ return prefix + Math.random().toString(36).slice(2,8).toUpperCase(); }
+
+/* ======================================================================
+   TOAST
+====================================================================== */
+function toast(msg, kind){
+  const box = document.getElementById('toastBox');
+  const el = document.createElement('div');
+  el.className = 'toast glass-strong';
+  el.style.color = kind==='error' ? '#ff8a9a' : (kind==='success' ? 'var(--success)' : 'var(--text)');
+  el.textContent = msg;
+  box.appendChild(el);
+  setTimeout(()=>el.remove(), 3200);
+}
+
+/* ======================================================================
+   ROUTER
+====================================================================== */
+function parseHash(){
+  let h = location.hash.replace('#','') || '/';
+  let [path, query] = h.split('?');
+  let parts = path.split('/').filter(Boolean);
+  return {path, parts, query};
+}
+window.addEventListener('hashchange', render);
+
+function navigate(route){ location.hash = route; }
+
+function render(){
+  const {path, parts} = parseHash();
+  state.route = path;
+  document.querySelectorAll('nav.links a').forEach(a=>{
+    a.classList.toggle('active', a.dataset.route === '/'+ (parts[0]||''));
+  });
+  let html = '';
+  const p0 = parts[0];
+  if(!p0) html = pageHome();
+  else if(p0==='shop') html = pageShop();
+  else if(p0==='category' && parts[1]) html = pageShop(parts[1]);
+  else if(p0==='category') html = pageCategories();
+  else if(p0==='product' && parts[1]) html = pageProduct(parts[1]);
+  else if(p0==='wishlist') html = pageWishlist();
+  else if(p0==='cart') html = pageCart();
+  else if(p0==='checkout') html = pageCheckout();
+  else if(p0==='track-order') html = pageTrackOrder();
+  else if(p0==='trending') html = pageShop(null,'trending');
+  else if(p0==='new-arrivals') html = pageShop(null,'new');
+  else if(p0==='deals') html = pageShop(null,'deal');
+  else if(p0==='contact') html = pageContact();
+  else if(p0==='about') html = pageAbout();
+  else if(p0==='faq') html = pageFaq();
+  else if(p0==='privacy') html = pagePrivacy();
+  else if(p0==='terms') html = pageTerms();
+  else if(p0==='dashboard') html = pageDashboard();
+  else if(p0==='admin') html = pageAdmin();
+  else if(p0==='order-success' && parts[1]) html = pageOrderSuccess(parts[1]);
+  else html = page404();
+
+  document.getElementById('pageContent').innerHTML = html;
+  window.scrollTo({top:0, behavior:'instant'});
+  bindDynamicWidgets();
+  runReveal();
+  updateBadges();
+}
+
+function page404(){
+  return `<div class="container empty-state"><div class="big">🧭</div><h2 class="serif" style="font-size:26px;">Page not found</h2><p style="margin-top:10px;">That page has wandered off. <a href="#/" class="link-btn">Return home</a></p></div>`;
+}
+
+/* ======================================================================
+   SCROLL REVEAL
+====================================================================== */
+let revealObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); revealObserver.unobserve(e.target);} });
+},{threshold:0.12});
+function runReveal(){ document.querySelectorAll('.reveal:not(.in)').forEach(el=>revealObserver.observe(el)); }
+
+/* ======================================================================
+   PRODUCT CARD
+====================================================================== */
+function productCard(p, i){
+  const inWish = state.wishlist.includes(p.id);
+  const disc = p.orig > p.price ? Math.round((1-p.price/p.orig)*100) : 0;
+  const r = avgRating(p);
+  return `
+  <div class="pcard reveal" style="transition-delay:${(i%4)*0.06}s">
+    <div class="imgwrap" data-action="go" data-route="/product/${p.id}">
+      <img src="${p.images[0]}" alt="${p.name}" loading="lazy">
+      <div class="tags">
+        ${p.tags.includes('new') ? '<span class="pill pill-blue">New</span>' : ''}
+        ${disc>0 ? `<span class="pill pill-danger">-${disc}%</span>` : ''}
+        ${p.tags.includes('trending') ? '<span class="pill pill-gold">🔥 Trending</span>' : ''}
+      </div>
+      <button class="wish glass ${inWish?'active':''}" data-action="toggle-wish" data-id="${p.id}">${inWish?'❤️':'🤍'}</button>
+    </div>
+    <div class="body">
+      <span class="cat">${(CATEGORIES.find(c=>c.id===p.category)||{}).name||''}</span>
+      <a href="#/product/${p.id}" class="name">${p.name}</a>
+      <div class="rating"><span class="stars">${stars(r)}</span> ${r? r.toFixed(1):'New'} ${p.reviews.length? '('+p.reviews.length+')':''}</div>
+      <div class="price-row"><span class="price">${fmt(p.price)}</span>${disc>0?`<span class="orig">${fmt(p.orig)}</span>`:''}</div>
+      <div class="cta-row">
+        <button class="btn btn-gold btn-sm" style="flex:1;" data-action="quick-add" data-id="${p.id}">Add to Bag</button>
+        <button class="btn btn-outline btn-sm" data-action="go" data-route="/product/${p.id}">View</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ======================================================================
+   HOME
+====================================================================== */
+function pageHome(){
+  const trending = PRODUCTS.filter(p=>p.tags.includes('trending')).slice(0,4);
+  const arrivals = PRODUCTS.filter(p=>p.tags.includes('new')).slice(0,4);
+  const deals = PRODUCTS.filter(p=>p.tags.includes('deal')).slice(0,4);
+  return `
+  <section class="hero">
+    <div class="hero-glow"></div><div class="hero-glow2"></div>
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow reveal in">The Autumn Atelier Edit</span>
+        <h1 class="reveal in" style="transition-delay:.1s">Luxury, worn <em>quietly</em>.</h1>
+        <p class="reveal in" style="transition-delay:.2s">KYRO curates rare timepieces, hand-finished leather, and fine jewelry for people who value craft over noise. Every piece is inspected, authenticated, and delivered in signature packaging.</p>
+        <div class="hero-actions reveal in" style="transition-delay:.3s">
+          <button class="btn btn-gold" data-action="go" data-route="/shop">Shop the Edit</button>
+          <button class="btn btn-outline" data-action="go" data-route="/category">Browse Categories</button>
+        </div>
+        <div class="hero-stats reveal in" style="transition-delay:.4s">
+          <div><b>128k+</b><span>Members Worldwide</span></div>
+          <div><b>4.9/5</b><span>Average Rating</span></div>
+          <div><b>48h</b><span>Express Delivery</span></div>
+        </div>
+      </div>
+      <div class="hero-visual reveal in" style="transition-delay:.2s">
+        <img src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=1000" alt="Featured">
+        <div class="tag glass-strong"><div style="font-size:11px; color:var(--dim); text-transform:uppercase; letter-spacing:.1em;">Featured</div><div class="serif" style="font-size:18px; font-weight:600;">Aurelia Chronograph</div></div>
+        <div class="float-card glass-strong"><div style="font-size:11px; color:var(--dim);">From</div><div class="mono" style="color:var(--gold-2); font-size:18px;">$1,249</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="section-head reveal"><div><span class="eyebrow">Shop by Category</span><h2>Explore the Collections</h2></div></div>
+    <div class="grid g4">
+      ${CATEGORIES.map((c,i)=>`
+        <div class="pcard reveal" style="transition-delay:${i*0.06}s; cursor:pointer;" data-action="go" data-route="/category/${c.id}">
+          <div class="imgwrap" style="aspect-ratio:1/0.85;"><img src="${c.img}" alt="${c.name}"></div>
+          <div class="body" style="align-items:center; text-align:center;">
+            <div style="font-size:22px;">${c.emoji}</div>
+            <div class="name">${c.name}</div>
+          </div>
+        </div>`).join('')}
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="section-head reveal"><div><span class="eyebrow">🔥 Hot Right Now</span><h2>Trending Products</h2><p>The pieces our members can't stop wearing this season.</p></div>
+      <button class="btn btn-outline btn-sm" data-action="go" data-route="/trending">View All</button></div>
+    <div class="grid g4">${trending.map((p,i)=>productCard(p,i)).join('')}</div>
+  </section>
+
+  <section class="container">
+    <div class="section-head reveal"><div><span class="eyebrow">🆕 Just Landed</span><h2>New Arrivals</h2><p>Fresh from the atelier, in limited quantities.</p></div>
+      <button class="btn btn-outline btn-sm" data-action="go" data-route="/new-arrivals">View All</button></div>
+    <div class="grid g4">${arrivals.map((p,i)=>productCard(p,i)).join('')}</div>
+  </section>
+
+  <section class="container">
+    <div class="glass-strong reveal" style="padding:50px; border-radius:24px; text-align:center; position:relative; overflow:hidden;">
+      <div class="hero-glow" style="top:-200px; right:-200px;"></div>
+      <span class="eyebrow">🎁 Members Only</span>
+      <h2 class="serif" style="font-size:34px; margin:12px 0;">Take 15% off your first order</h2>
+      <p style="color:var(--text-dim); max-width:460px; margin:0 auto 22px;">Use code <b class="mono" style="color:var(--gold-2);">WELCOME15</b> at checkout. New members only.</p>
+      <button class="btn btn-gold" data-action="go" data-route="/shop">Start Shopping</button>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="section-head reveal"><div><span class="eyebrow">💰 Limited Time</span><h2>Best Deals</h2><p>Considerable savings on select pieces, while stock lasts.</p></div>
+      <button class="btn btn-outline btn-sm" data-action="go" data-route="/deals">View All</button></div>
+    <div class="grid g4">${deals.map((p,i)=>productCard(p,i)).join('')}</div>
+  </section>
+
+  <section class="container">
+    <div class="section-head reveal"><div><span class="eyebrow">Testimonials</span><h2>What Members Say</h2></div></div>
+    <div class="grid g3">
+      ${[
+        {n:'Marcus H.',t:'The Aurelia arrived in immaculate packaging. It feels like a piece I\'ll pass down.'},
+        {n:'Priya S.',t:'KYRO\'s concierge team helped me pick the perfect anniversary gift. Flawless service.'},
+        {n:'Owen T.',t:'Fast shipping, honest sizing, and the quality photos matched the real thing exactly.'}
+      ].map((tst,i)=>`
+      <div class="glass reveal" style="padding:26px; border-radius:18px; transition-delay:${i*0.08}s;">
+        <div class="stars" style="font-size:15px;">★★★★★</div>
+        <p style="margin:14px 0 18px; font-size:14.5px; color:var(--text-dim); line-height:1.7;">"${tst.t}"</p>
+        <div style="display:flex; align-items:center; gap:10px;"><div class="avatar">${tst.n[0]}</div><b style="font-size:13.5px;">${tst.n}</b></div>
+      </div>`).join('')}
+    </div>
+  </section>
+  `;
+}
+
+/* ======================================================================
+   CATEGORIES PAGE
+====================================================================== */
+function pageCategories(){
+  return `
+  <section class="page-hero container">
+    <span class="eyebrow">📂 Browse</span>
+    <h1>All Categories</h1>
+    <p class="breadcrumb"><a href="#/" data-route>Home</a> / Categories</p>
+  </section>
+  <section class="container">
+    <div class="grid g3">
+      ${CATEGORIES.map((c,i)=>`
+      <div class="pcard reveal" style="cursor:pointer; transition-delay:${i*0.07}s" data-action="go" data-route="/category/${c.id}">
+        <div class="imgwrap" style="aspect-ratio:16/11;"><img src="${c.img}"></div>
+        <div class="body">
+          <div style="font-size:26px;">${c.emoji}</div>
+          <div class="name" style="font-size:22px;">${c.name}</div>
+          <p style="color:var(--dimmer); font-size:12.5px;">${PRODUCTS.filter(p=>p.category===c.id).length} pieces</p>
+        </div>
+      </div>`).join('')}
+    </div>
+  </section>`;
+}
+
+/* ======================================================================
+   SHOP / LISTING (also used for category, trending, new, deals)
+====================================================================== */
+function pageShop(catId, tagFilter){
+  let list = [...PRODUCTS];
+  let title = 'Shop All';
+  let eyebrow = '🛍 Full Collection';
+  if(catId){ list = list.filter(p=>p.category===catId); title = (CATEGORIES.find(c=>c.id===catId)||{}).name || 'Category'; eyebrow='📂 Category'; }
+  if(tagFilter){ list = list.filter(p=>p.tags.includes(tagFilter));
+    title = tagFilter==='trending'?'Trending Products':tagFilter==='new'?'New Arrivals':'Best Deals';
+    eyebrow = tagFilter==='trending'?'🔥 Hot Right Now':tagFilter==='new'?'🆕 Just Landed':'💰 Limited Time';
+  }
+  const f = state.productFilter;
+  if(f.search) list = list.filter(p=>p.name.toLowerCase().includes(f.search.toLowerCase()));
+  if(f.cat && f.cat!=='all') list = list.filter(p=>p.category===f.cat);
+  list = list.filter(p=>p.price<=f.maxPrice);
+  if(f.sort==='price-asc') list.sort((a,b)=>a.price-b.price);
+  else if(f.sort==='price-desc') list.sort((a,b)=>b.price-a.price);
+  else if(f.sort==='rating') list.sort((a,b)=>avgRating(b)-avgRating(a));
+
+  return `
+  <section class="page-hero container">
+    <span class="eyebrow">${eyebrow}</span>
+    <h1>${title}</h1>
+    <p class="breadcrumb"><a href="#/" data-route>Home</a> / ${title}</p>
+  </section>
+  <section class="container">
+    <div class="glass reveal in" style="padding:20px 24px; border-radius:16px; display:flex; gap:16px; flex-wrap:wrap; align-items:center; margin-bottom:34px;">
+      <div style="flex:1; min-width:180px;">
+        <label style="font-size:10px; text-transform:uppercase; letter-spacing:.1em; color:var(--dimmer);">Search</label>
+        <input type="text" id="shopSearch" placeholder="Search products..." value="${f.search}" style="width:100%; padding:10px 0; font-size:14px;">
+      </div>
+      <div>
+        <label style="font-size:10px; text-transform:uppercase; letter-spacing:.1em; color:var(--dimmer); display:block;">Category</label>
+        <select id="shopCat" style="padding:8px 4px; font-size:13px;">
+          <option value="all" ${f.cat==='all'?'selected':''}>All Categories</option>
+          ${CATEGORIES.map(c=>`<option value="${c.id}" ${f.cat===c.id?'selected':''}>${c.name}</option>`).join('')}
+        </select>
+      </div>
+      <div>
+        <label style="font-size:10px; text-transform:uppercase; letter-spacing:.1em; color:var(--dimmer); display:block;">Sort</label>
+        <select id="shopSort" style="padding:8px 4px; font-size:13px;">
+          <option value="featured" ${f.sort==='featured'?'selected':''}>Featured</option>
+          <option value="price-asc" ${f.sort==='price-asc'?'selected':''}>Price: Low to High</option>
+          <option value="price-desc" ${f.sort==='price-desc'?'selected':''}>Price: High to Low</option>
+          <option value="rating" ${f.sort==='rating'?'selected':''}>Top Rated</option>
+        </select>
+      </div>
+      <div style="min-width:170px;">
+        <label style="font-size:10px; text-transform:uppercase; letter-spacing:.1em; color:var(--dimmer);">Max Price: <span id="maxPriceLabel">${fmt(f.maxPrice)}</span></label>
+        <input type="range" id="shopMaxPrice" min="200" max="3000" step="50" value="${f.maxPrice}" style="width:100%;">
+      </div>
+    </div>
+    ${list.length ? `<div class="grid g4">${list.map((p,i)=>productCard(p,i)).join('')}</div>` :
+      `<div class="empty-state"><div class="big">🔍</div><p>No products match your filters.</p></div>`}
+  </section>`;
+}
+
+/* ======================================================================
+   PRODUCT DETAIL
+====================================================================== */
+let selectedSize=null, selectedColor=null;
+function pageProduct(id){
+  const p = findProduct(id);
+  if(!p) return page404();
+  selectedSize = selectedSize || p.sizes[0];
+  selectedColor = selectedColor || p.colors[0];
+  const related = PRODUCTS.filter(x=>x.category===p.category && x.id!==p.id).slice(0,4);
+  const r = avgRating(p);
+  const inWish = state.wishlist.includes(p.id);
+  return `
+  <section class="container" style="padding-top:36px;">
+    <p class="breadcrumb"><a href="#/" data-route>Home</a> / <a href="#/category/${p.category}" data-route>${(CATEGORIES.find(c=>c.id===p.category)||{}).name}</a> / ${p.name}</p>
+    <div class="grid g2" style="margin-top:22px; align-items:flex-start; gap:50px;">
+      <div class="reveal in">
+        <div class="zoom-box" id="zoomBox">
+          <img id="zoomImg" src="${p.images[state.zoomImgIndex]||p.images[0]}" style="width:100%; aspect-ratio:1/1; object-fit:cover;">
+        </div>
+        <div class="thumb-row">
+          ${p.images.map((img,i)=>`<div class="thumb ${i===state.zoomImgIndex?'active':''}" data-action="set-zoom" data-i="${i}"><img src="${img}"></div>`).join('')}
+        </div>
+      </div>
+      <div class="reveal in" style="transition-delay:.1s">
+        <span class="cat" style="font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--dimmer);">${(CATEGORIES.find(c=>c.id===p.category)||{}).name}</span>
+        <h1 class="serif" style="font-size:36px; margin:8px 0 12px; font-weight:600;">${p.name}</h1>
+        <div class="rating" style="margin-bottom:14px;"><span class="stars" style="font-size:16px;">${stars(r)}</span> <span style="color:var(--text-dim); font-size:13px;">${r?r.toFixed(1):'No ratings yet'} · ${p.reviews.length} review${p.reviews.length!==1?'s':''}</span></div>
+        <div class="price-row" style="margin-bottom:22px;"><span class="price" style="font-size:28px;">${fmt(p.price)}</span>${p.orig>p.price?`<span class="orig" style="font-size:16px;">${fmt(p.orig)}</span><span class="pill pill-danger">-${Math.round((1-p.price/p.orig)*100)}%</span>`:''}</div>
+        <p style="color:var(--text-dim); line-height:1.8; font-size:14.5px; margin-bottom:26px;">${p.desc}</p>
+
+        <div style="margin-bottom:20px;">
+          <label style="font-size:11px; text-transform:uppercase; letter-spacing:.1em; color:var(--dimmer); display:block; margin-bottom:10px;">Colour</label>
+          <div style="display:flex; gap:10px;">
+            ${p.colors.map(c=>`<span class="swatch ${c===selectedColor?'active':''}" style="background:${c}; border:1px solid var(--border);" data-action="pick-color" data-c="${c}"></span>`).join('')}
+          </div>
+        </div>
+        <div style="margin-bottom:26px;">
+          <label style="font-size:11px; text-transform:uppercase; letter-spacing:.1em; color:var(--dimmer); display:block; margin-bottom:10px;">Size</label>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            ${p.sizes.map(s=>`<span class="size-opt ${s===selectedSize?'active':''}" data-action="pick-size" data-s="${s}">${s}</span>`).join('')}
+          </div>
+        </div>
+        <div style="display:flex; gap:12px; margin-bottom:16px;">
+          <button class="btn btn-gold" style="flex:1;" data-action="add-to-cart" data-id="${p.id}">🛒 Add to Bag</button>
+          <button class="btn btn-outline" data-action="toggle-wish" data-id="${p.id}">${inWish?'❤️ Saved':'🤍 Wishlist'}</button>
+        </div>
+        <p style="font-size:12px; color:${p.stock>5?'var(--success)':'#ffb35a'};">${p.stock>5?'✓ In stock, ready to ship':'⚠ Only '+p.stock+' left in stock'}</p>
+        <hr class="hr">
+        <div style="display:flex; gap:20px; font-size:12px; color:var(--dimmer);">
+          <span>🚚 Free express shipping</span><span>↩ 30-day returns</span><span>🔒 Authenticated</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:70px;">
+      <div class="tabs"><span class="tab-btn active">Reviews &amp; Ratings</span></div>
+      <div class="grid g2" style="align-items:flex-start; gap:50px;">
+        <div>
+          ${p.reviews.length ? p.reviews.map(rv=>`
+            <div class="review-item">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <div style="display:flex; align-items:center; gap:10px;"><div class="avatar">${rv.user[0]}</div><div><b style="font-size:13.5px;">${rv.user}</b><div style="font-size:11px; color:var(--dimmer);">${rv.date}</div></div></div>
+                <span class="stars">${stars(rv.rating)}</span>
+              </div>
+              <p style="margin-top:10px; color:var(--text-dim); font-size:14px; line-height:1.7;">${rv.comment}</p>
+            </div>`).join('') : `<p style="color:var(--dimmer);">Be the first to review this piece.</p>`}
+        </div>
+        <div class="glass" style="padding:24px; border-radius:16px;">
+          <h3 class="serif" style="font-size:19px; margin-bottom:16px;">Write a Review</h3>
+          <div class="field"><label>Your Rating</label><div class="star-input" id="reviewStars">${[1,2,3,4,5].map(n=>`<span data-n="${n}">★</span>`).join('')}</div></div>
+          <div class="field"><label>Comment</label><textarea id="reviewComment" rows="3" placeholder="Share your experience..."></textarea></div>
+          <button class="btn btn-gold btn-full" data-action="submit-review" data-id="${p.id}">Submit Review</button>
+        </div>
+      </div>
+    </div>
+
+    ${related.length ? `
+    <div style="margin-top:70px;">
+      <div class="section-head reveal"><div><span class="eyebrow">You May Also Like</span><h2>Related Pieces</h2></div></div>
+      <div class="grid g4">${related.map((rp,i)=>productCard(rp,i)).join('')}</div>
+    </div>` : ''}
+  </section>`;
+}
+
+/* ======================================================================
+   WISHLIST
+====================================================================== */
+function pageWishlist(){
+  const items = PRODUCTS.filter(p=>state.wishlist.includes(p.id));
+  return `
+  <section class="page-hero container"><span class="eyebrow">❤️ Saved</span><h1>Your Wishlist</h1><p class="breadcrumb"><a href="#/" data-route>Home</a> / Wishlist</p></section>
+  <section class="container">
+    ${items.length ? `<div class="grid g4">${items.map((p,i)=>productCard(p,i)).join('')}</div>` :
+    `<div class="empty-state"><div class="big">🤍</div><p>Your wishlist is empty.</p><button class="btn btn-gold" style="margin-top:16px;" data-action="go" data-route="/shop">Discover Products</button></div>`}
+  </section>`;
+}
+
+/* ======================================================================
+   CART
+====================================================================== */
+function cartTotals(applyCoupon){
+  const active = state.cart.filter(c=>!c.saved);
+  let subtotal = active.reduce((s,c)=>{ const p=findProduct(c.id); return s + (p?p.price*c.qty:0); },0);
+  let discount = 0;
+  if(state.appliedCoupon){
+    const cp = COUPONS.find(c=>c.code===state.appliedCoupon);
+    if(cp){
+      if(cp.type==='percent') discount = subtotal*cp.value/100;
+      else if(cp.type==='flat' && subtotal>=(cp.min||0)) discount = cp.value;
+    }
+  }
+  const shipping = subtotal>0 && (subtotal-discount)<500 ? 25 : 0;
+  const total = Math.max(subtotal - discount + shipping, 0);
+  return {subtotal, discount, shipping, total, count: active.reduce((s,c)=>s+c.qty,0)};
+}
+
+function cartRowHtml(c){
+  const p = findProduct(c.id);
+  if(!p) return '';
+  return `
+  <div class="cart-row">
+    <img src="${p.images[0]}">
+    <div class="meta">
+      <div class="name">${p.name}</div>
+      <div class="opts">${c.color?`Colour: <span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${c.color};vertical-align:middle;"></span> `:''} ${c.size?'Size: '+c.size:''}</div>
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-top:8px;">
+        ${c.saved ? `<button class="btn btn-outline btn-sm" data-action="move-to-cart" data-key="${c.id}|${c.size}|${c.color}">Move to Bag</button>` : `
+        <div class="qty-box">
+          <button data-action="dec-qty" data-key="${c.id}|${c.size}|${c.color}">−</button><span>${c.qty}</span>
+          <button data-action="inc-qty" data-key="${c.id}|${c.size}|${c.color}">+</button>
+        </div>`}
+        <span class="mono" style="color:var(--gold-2); font-size:14px;">${fmt(p.price*c.qty)}</span>
+      </div>
+      <div style="margin-top:8px; display:flex; gap:14px;">
+        ${!c.saved ? `<button style="font-size:11px; color:var(--dimmer);" data-action="save-later" data-key="${c.id}|${c.size}|${c.color}">Save for later</button>` : ''}
+        <button style="font-size:11px; color:var(--danger);" data-action="remove-cart" data-key="${c.id}|${c.size}|${c.color}">Remove</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderCartDrawer(){
+  const active = state.cart.filter(c=>!c.saved);
+  const box = document.getElementById('cartItemsBox');
+  box.innerHTML = active.length ? active.map(cartRowHtml).join('') :
+    `<div class="empty-state" style="padding:60px 10px;"><div class="big">🛒</div><p>Your bag is empty.</p></div>`;
+  const t = cartTotals();
+  document.getElementById('cartFootBox').innerHTML = `
+    <div class="row-between"><span>Subtotal</span><b>${fmt(t.subtotal)}</b></div>
+    ${t.discount>0?`<div class="row-between"><span>Discount</span><b style="color:var(--success)">-${fmt(t.discount)}</b></div>`:''}
+    <div class="row-between"><span>Shipping</span><b>${t.shipping? fmt(t.shipping):'Free'}</b></div>
+    <hr class="hr" style="margin:12px 0;">
+    <div class="row-between" style="font-size:16px;"><span>Total</span><b class="mono" style="color:var(--gold-2); font-size:18px;">${fmt(t.total)}</b></div>
+    <button class="btn btn-gold btn-full" style="margin-top:14px;" data-action="go-checkout" ${!active.length?'disabled':''}>Proceed to Checkout</button>
+  `;
+}
+
+function pageCart(){
+  const active = state.cart.filter(c=>!c.saved);
+  const saved = state.cart.filter(c=>c.saved);
+  const t = cartTotals();
+  return `
+  <section class="page-hero container"><span class="eyebrow">🛒 Your Bag</span><h1>Shopping Cart</h1><p class="breadcrumb"><a href="#/" data-route>Home</a> / Cart</p></section>
+  <section class="container">
+    ${!active.length && !saved.length ? `<div class="empty-state"><div class="big">🛒</div><p>Your cart is empty.</p><button class="btn btn-gold" style="margin-top:16px;" data-action="go" data-route="/shop">Start Shopping</button></div>` : `
+    <div class="grid g2" style="align-items:flex-start; gap:44px;">
+      <div>
+        <h3 class="serif" style="font-size:20px; margin-bottom:14px;">Items (${t.count})</h3>
+        <div class="glass" style="border-radius:16px; padding:6px 20px;">
+          ${active.length ? active.map(cartRowHtml).join('') : '<p style="padding:20px 0; color:var(--dimmer);">No active items.</p>'}
+        </div>
+        ${saved.length? `<h3 class="serif" style="font-size:20px; margin:34px 0 14px;">Saved for Later (${saved.length})</h3>
+        <div class="glass" style="border-radius:16px; padding:6px 20px;">${saved.map(cartRowHtml).join('')}</div>` : ''}
+      </div>
+      <div class="glass-strong" style="padding:26px; border-radius:18px; position:sticky; top:100px;">
+        <h3 class="serif" style="font-size:20px; margin-bottom:18px;">Order Summary</h3>
+        <div class="field">
+          <label>Coupon Code</label>
+          <div style="display:flex; gap:8px;">
+            <input type="text" id="couponInput" placeholder="Enter code" value="${state.appliedCoupon||''}" style="flex:1; border:1px solid var(--border); border-radius:10px; padding:10px 12px;">
+            <button class="btn btn-outline btn-sm" data-action="apply-coupon">Apply</button>
+          </div>
+          <p style="font-size:11px; color:var(--dimmer); margin-top:6px;">Try: KYRO10, WELCOME15, GOLD50</p>
+        </div>
+        <div class="row-between"><span>Subtotal</span><b>${fmt(t.subtotal)}</b></div>
+        ${t.discount>0?`<div class="row-between"><span>Discount</span><b style="color:var(--success)">-${fmt(t.discount)}</b></div>`:''}
+        <div class="row-between"><span>Shipping</span><b>${t.shipping?fmt(t.shipping):'Free'}</b></div>
+        <hr class="hr">
+        <div class="row-between" style="font-size:17px;"><span>Total</span><b class="mono" style="color:var(--gold-2); font-size:20px;">${fmt(t.total)}</b></div>
+        <button class="btn btn-gold btn-full" style="margin-top:16px;" data-action="go-checkout" ${!active.length?'disabled':''}>Proceed to Checkout</button>
+      </div>
+    </div>`}
+  </section>`;
+}
+
+/* ======================================================================
+   CHECKOUT
+====================================================================== */
+let checkoutStep = 1;
+let checkoutData = {address:{}, payment:'cod'};
+function pageCheckout(){
+  const active = state.cart.filter(c=>!c.saved);
+  if(!active.length) return `<div class="container empty-state"><div class="big">🛒</div><p>Your bag is empty — add items before checking out.</p><button class="btn btn-gold" style="margin-top:14px;" data-action="go" data-route="/shop">Shop Now</button></div>`;
+  const t = cartTotals();
+  return `
+  <section class="container" style="padding-top:44px;">
+    <h1 class="serif" style="font-size:32px; text-align:center; margin-bottom:40px;">Checkout</h1>
+    <div class="progress-steps" style="max-width:520px; margin:0 auto 44px;">
+      <div class="pstep ${checkoutStep>=1?(checkoutStep>1?'done':'active'):''}"><div class="circ">${checkoutStep>1?'✓':'1'}</div><span>Address</span></div>
+      <div class="pstep ${checkoutStep>=2?(checkoutStep>2?'done':'active'):''}"><div class="circ">${checkoutStep>2?'✓':'2'}</div><span>Payment</span></div>
+      <div class="pstep ${checkoutStep>=3?'active':''}"><div class="circ">3</div><span>Review</span></div>
+    </div>
+    <div class="grid g2" style="align-items:flex-start; gap:44px; max-width:1000px; margin:0 auto;">
+      <div class="glass-strong" style="padding:30px; border-radius:18px;">
+        ${checkoutStep===1 ? checkoutStepAddress() : checkoutStep===2 ? checkoutStepPayment() : checkoutStepReview()}
+      </div>
+      <div class="glass" style="padding:24px; border-radius:16px;">
+        <h3 class="serif" style="font-size:19px; margin-bottom:16px;">Order Summary</h3>
+        ${active.map(c=>{const p=findProduct(c.id); return `<div class="row-between"><span>${p.name} × ${c.qty}</span><b>${fmt(p.price*c.qty)}</b></div>`}).join('')}
+        <hr class="hr">
+        <div class="row-between"><span>Subtotal</span><b>${fmt(t.subtotal)}</b></div>
+        ${t.discount>0?`<div class="row-between"><span>Discount</span><b style="color:var(--success)">-${fmt(t.discount)}</b></div>`:''}
+        <div class="row-between"><span>Shipping</span><b>${t.shipping?fmt(t.shipping):'Free'}</b></div>
+        <hr class="hr">
+        <div class="row-between" style="font-size:17px;"><span>Total</span><b class="mono" style="color:var(--gold-2); font-size:19px;">${fmt(t.total)}</b></div>
+      </div>
+    </div>
+  </section>`;
+}
+function checkoutStepAddress(){
+  const a = checkoutData.address;
+  return `
+  <h3 class="serif" style="font-size:22px; margin-bottom:20px;">Shipping Address</h3>
+  <div class="form-2col">
+    <div class="field"><label>Full Name</label><input id="addr_name" value="${a.name||''}"></div>
+    <div class="field"><label>Phone</label><input id="addr_phone" value="${a.phone||''}"></div>
+  </div>
+  <div class="field"><label>Street Address</label><input id="addr_street" value="${a.street||''}"></div>
+  <div class="form-2col">
+    <div class="field"><label>City</label><input id="addr_city" value="${a.city||''}"></div>
+    <div class="field"><label>Postal Code</label><input id="addr_zip" value="${a.zip||''}"></div>
+  </div>
+  <div class="field"><label>Country</label><input id="addr_country" value="${a.country||''}"></div>
+  <button class="btn btn-gold btn-full" data-action="checkout-next-1">Continue to Payment</button>`;
+}
+function checkoutStepPayment(){
+  const methods = [
+    {id:'cod', label:'Cash on Delivery', icon:'💵', sub:'Pay when your order arrives'},
+    {id:'upi', label:'UPI (Demo)', icon:'📱', sub:'Pay via UPI app'},
+    {id:'credit', label:'Credit Card (Demo)', icon:'💳', sub:'Visa, Mastercard, Amex'},
+    {id:'debit', label:'Debit Card (Demo)', icon:'💳', sub:'All major banks'},
+    {id:'wallet', label:'KYRO Wallet (Demo)', icon:'👛', sub:'Balance: $500.00'},
+  ];
+  return `
+  <h3 class="serif" style="font-size:22px; margin-bottom:20px;">Payment Method</h3>
+  ${methods.map(m=>`
+    <div class="pay-opt ${checkoutData.payment===m.id?'active':''}" data-action="pick-payment" data-p="${m.id}">
+      <div class="radio"></div><span style="font-size:20px;">${m.icon}</span>
+      <div style="flex:1;"><div style="font-weight:600; font-size:14px;">${m.label}</div><div style="font-size:11.5px; color:var(--dimmer);">${m.sub}</div></div>
+    </div>`).join('')}
+  ${checkoutData.payment==='credit'||checkoutData.payment==='debit' ? `
+    <div class="form-2col" style="margin-top:14px;">
+      <div class="field" style="grid-column:1/-1;"><label>Card Number</label><input placeholder="4242 4242 4242 4242" maxlength="19"></div>
+      <div class="field"><label>Expiry</label><input placeholder="MM/YY"></div>
+      <div class="field"><label>CVV</label><input placeholder="•••" maxlength="3"></div>
+    </div>` : ''}
+  ${checkoutData.payment==='upi' ? `<div class="field" style="margin-top:14px;"><label>UPI ID</label><input placeholder="yourname@upi"></div>` : ''}
+  <div style="display:flex; gap:12px; margin-top:10px;">
+    <button class="btn btn-outline" style="flex:1;" data-action="checkout-back">Back</button>
+    <button class="btn btn-gold" style="flex:1;" data-action="checkout-next-2">Review Order</button>
+  </div>`;
+}
+function checkoutStepReview(){
+  const a = checkoutData.address;
+  return `
+  <h3 class="serif" style="font-size:22px; margin-bottom:20px;">Review &amp; Place Order</h3>
+  <div class="glass" style="padding:16px 18px; border-radius:12px; margin-bottom:14px;">
+    <div style="font-size:11px; text-transform:uppercase; color:var(--dimmer); margin-bottom:6px;">Shipping To</div>
+    <p style="font-size:13.5px; line-height:1.6;">${a.name||'—'}<br>${a.street||''}, ${a.city||''} ${a.zip||''}<br>${a.country||''} · ${a.phone||''}</p>
+  </div>
+  <div class="glass" style="padding:16px 18px; border-radius:12px; margin-bottom:22px;">
+    <div style="font-size:11px; text-transform:uppercase; color:var(--dimmer); margin-bottom:6px;">Payment Method</div>
+    <p style="font-size:13.5px;">${({cod:'Cash on Delivery',upi:'UPI (Demo)',credit:'Credit Card (Demo)',debit:'Debit Card (Demo)',wallet:'KYRO Wallet (Demo)'})[checkoutData.payment]}</p>
+  </div>
+  <div style="display:flex; gap:12px;">
+    <button class="btn btn-outline" style="flex:1;" data-action="checkout-back">Back</button>
+    <button class="btn btn-gold" style="flex:1;" data-action="place-order" id="placeOrderBtn">Place Order</button>
+  </div>`;
+}
+
+function pageOrderSuccess(orderId){
+  const order = state.orders.find(o=>o.id===orderId);
+  if(!order) return page404();
+  return `
+  <section class="container" style="padding:80px 0; text-align:center;">
+    <div style="width:90px; height:90px; border-radius:50%; background:linear-gradient(135deg,var(--gold-2),var(--gold)); display:flex; align-items:center; justify-content:center; font-size:38px; margin:0 auto 26px; box-shadow:0 0 40px rgba(212,175,55,.5);" class="reveal in">✓</div>
+    <h1 class="serif reveal in" style="font-size:34px;">Order Confirmed</h1>
+    <p style="color:var(--text-dim); margin:12px 0 6px;">Thank you — your order has been placed successfully.</p>
+    <p class="mono" style="color:var(--gold-2); font-size:15px; margin-bottom:34px;">Order ID: ${order.id}</p>
+    <div class="glass-strong reveal in" style="max-width:460px; margin:0 auto; padding:26px; border-radius:16px; text-align:left;">
+      <div class="row-between"><span>Items</span><b>${order.items.length}</b></div>
+      <div class="row-between"><span>Payment</span><b>${({cod:'Cash on Delivery',upi:'UPI',credit:'Credit Card',debit:'Debit Card',wallet:'Wallet'})[order.payment]}</b></div>
+      <div class="row-between"><span>Status</span><b class="status-dot" style="color:var(--gold-2);">${order.status}</b></div>
+      <hr class="hr">
+      <div class="row-between" style="font-size:16px;"><span>Total Paid</span><b class="mono" style="color:var(--gold-2);">${fmt(order.total)}</b></div>
+    </div>
+    <div style="display:flex; gap:14px; justify-content:center; margin-top:34px;">
+      <button class="btn btn-gold" data-action="go" data-route="/track-order">Track Order</button>
+      <button class="btn btn-outline" data-action="go" data-route="/shop">Continue Shopping</button>
+    </div>
+  </section>`;
+}
+
+/* ======================================================================
+   TRACK ORDER
+====================================================================== */
+function pageTrackOrder(){
+  const orders = state.currentUser ? state.orders : state.orders;
+  return `
+  <section class="page-hero container"><span class="eyebrow">📦 Fulfilment</span><h1>Track Your Order</h1><p class="breadcrumb"><a href="#/" data-route>Home</a> / Track Order</p></section>
+  <section class="container" style="max-width:760px;">
+    <div class="glass" style="padding:24px; border-radius:16px; display:flex; gap:10px; margin-bottom:40px;">
+      <input id="trackInput" placeholder="Enter your Order ID (e.g. KYRO4F2A1C)" style="flex:1; border:1px solid var(--border); border-radius:10px; padding:12px 14px;">
+      <button class="btn btn-gold" data-action="track-order-btn">Track</button>
+    </div>
+    <div id="trackResult">
+      ${orders.length ? `<h3 class="serif" style="font-size:18px; margin-bottom:14px;">Your Recent Orders</h3>` + orders.slice().reverse().map(orderTrackCard).join('') :
+      `<div class="empty-state"><div class="big">📦</div><p>No orders yet. Place an order to track it here.</p></div>`}
+    </div>
+  </section>`;
+}
+function orderTrackCard(order){
+  const steps = ['Placed','Processing','Shipped','Out for Delivery','Delivered'];
+  const idx = steps.indexOf(order.status);
+  return `
+  <div class="glass" style="padding:22px 24px; border-radius:16px; margin-bottom:18px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; flex-wrap:wrap; gap:8px;">
+      <div><b class="mono" style="color:var(--gold-2);">${order.id}</b><div style="font-size:11.5px; color:var(--dimmer);">${order.date} · ${order.items.length} item(s)</div></div>
+      <span class="pill pill-gold">${order.status}</span>
+    </div>
+    <div class="progress-steps">
+      ${steps.map((s,i)=>`<div class="pstep ${i<idx?'done':(i===idx?'active':'')}"><div class="circ">${i<idx?'✓':i+1}</div><span>${s}</span></div>`).join('')}
+    </div>
+  </div>`;
+}
+
+/* ======================================================================
+   CONTACT / ABOUT / FAQ / PRIVACY / TERMS
+====================================================================== */
+function pageContact(){
+  return `
+  <section class="page-hero container"><span class="eyebrow">📞 We're Here</span><h1>Contact Us</h1><p class="breadcrumb"><a href="#/" data-route>Home</a> / Contact</p></section>
+  <section class="container">
+    <div class="grid g2" style="gap:50px;">
+      <div class="glass-strong reveal in" style="padding:30px; border-radius:18px;">
+        <h3 class="serif" style="font-size:22px; margin-bottom:18px;">Send a Message</h3>
+        <div class="form-2col">
+          <div class="field"><label>Name</label><input placeholder="Your name"></div>
+          <div class="field"><label>Email</label><input placeholder="you@email.com"></div>
+        </div>
+        <div class="field"><label>Subject</label><input placeholder="How can we help?"></div>
+        <div class="field"><label>Message</label><textarea rows="5" placeholder="Tell us more..."></textarea></div>
+        <button class="btn btn-gold btn-full" data-action="send-contact">Send Message</button>
+      </div>
+      <div class="reveal in" style="transition-delay:.1s;">
+        <div class="glass" style="padding:24px; border-radius:16px; margin-bottom:18px;"><b>📍 Atelier</b><p style="color:var(--text-dim); margin-top:8px; font-size:14px;">88 Rue de Lumière, Paris, France</p></div>
+        <div class="glass" style="padding:24px; border-radius:16px; margin-bottom:18px;"><b>📞 Concierge</b><p style="color:var(--text-dim); margin-top:8px; font-size:14px;">+1 (800) 555-KYRO — Mon–Sat, 9am–8pm</p></div>
+        <div class="glass" style="padding:24px; border-radius:16px;"><b>✉ Email</b><p style="color:var(--text-dim); margin-top:8px; font-size:14px;">concierge@kyro.com</p></div>
+      </div>
+    </div>
+  </section>`;
+}
+function pageAbout(){
+  return `
+  <section class="page-hero container"><span class="eyebrow">ℹ Our Story</span><h1>About KYRO</h1><p class="breadcrumb"><a href="#/" data-route>Home</a> / About</p></section>
+  <section class="container">
+    <div class="grid g2" style="gap:50px; align-items:center;">
+      <img class="reveal in" src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=900" style="border-radius:20px; border:1px solid var(--border);">
+      <div class="reveal in" style="transition-delay:.1s;">
+        <p style="color:var(--text-dim); line-height:1.85; font-size:15px; margin-bottom:16px;">Founded in 2019, KYRO began as a small atelier sourcing rare timepieces for a handful of collectors. Today, we work with independent artisans and heritage houses across four continents to bring considered, lasting objects to a global membership.</p>
+        <p style="color:var(--text-dim); line-height:1.85; font-size:15px;">Every product listed on KYRO passes a three-point authentication process before it reaches your door. We believe true luxury isn't loud — it's felt in the weight of a clasp, the stitch of a seam, the way a dial catches morning light.</p>
+      </div>
+    </div>
+    <div class="grid g3" style="margin-top:60px;">
+      <div class="glass reveal" style="padding:26px; border-radius:16px; text-align:center;"><div style="font-size:30px;">🎯</div><h4 class="serif" style="margin:12px 0 8px; font-size:18px;">Our Mission</h4><p style="font-size:13.5px; color:var(--dimmer);">Make exceptional craft accessible without compromising authenticity.</p></div>
+      <div class="glass reveal" style="padding:26px; border-radius:16px; text-align:center; transition-delay:.08s"><div style="font-size:30px;">🤝</div><h4 class="serif" style="margin:12px 0 8px; font-size:18px;">Our Promise</h4><p style="font-size:13.5px; color:var(--dimmer);">Every item authenticated, every order insured, every question answered.</p></div>
+      <div class="glass reveal" style="padding:26px; border-radius:16px; text-align:center; transition-delay:.16s"><div style="font-size:30px;">🌍</div><h4 class="serif" style="margin:12px 0 8px; font-size:18px;">Our Reach</h4><p style="font-size:13.5px; color:var(--dimmer);">Shipping to 42 countries with a dedicated concierge team.</p></div>
+    </div>
+  </section>`;
+}
+const FAQS = [
+  {q:'How do I know products are authentic?', a:'Every item undergoes a three-point authentication process by our in-house specialists before listing, including material, hardware, and provenance checks.'},
+  {q:'What is your return policy?', a:'We accept returns within 30 days of delivery for unused items in original packaging. Refunds are processed within 5–7 business days of receipt.'},
+  {q:'How long does shipping take?', a:'Standard shipping takes 3–5 business days. Express shipping (48h) is available at checkout for select regions.'},
+  {q:'Can I track my order?', a:'Yes — once your order ships, use the Track Order page with your Order ID to view live status.'},
+  {q:'Do you offer international shipping?', a:'We currently ship to 42 countries. Duties and taxes are calculated at checkout where applicable.'},
+  {q:'How do I use a coupon code?', a:'Enter your code in the Coupon field on the Cart or Checkout page and click Apply — the discount reflects instantly in your order summary.'},
+];
+function pageFaq(){
+  return `
+  <section class="page-hero container"><span class="eyebrow">❓ Answers</span><h1>Frequently Asked Questions</h1><p class="breadcrumb"><a href="#/" data-route>Home</a> / FAQ</p></section>
+  <section class="container" style="max-width:760px;">
+    ${FAQS.map((f,i)=>`
+    <div class="faq-item" data-action="toggle-faq" data-i="${i}">
+      <div class="faq-q">${f.q}<span class="chev">⌄</span></div>
+      <div class="faq-a"><p>${f.a}</p></div>
+    </div>`).join('')}
+  </section>`;
+}
+function pagePrivacy(){
+  return `
+  <section class="page-hero container"><span class="eyebrow">📜 Legal</span><h1>Privacy Policy</h1><p class="breadcrumb"><a href="#/" data-route>Home</a> / Privacy Policy</p></section>
+  <section class="container" style="max-width:760px; color:var(--text-dim); line-height:1.85; font-size:14.5px;">
+    <p style="margin-bottom:18px;"><b style="color:var(--text);">Last updated:</b> July 2026. KYRO ("we", "us") respects your privacy. This policy explains what information we collect and how it's used.</p>
+    <h3 class="serif" style="color:var(--text); font-size:19px; margin:26px 0 10px;">Information We Collect</h3>
+    <p style="margin-bottom:18px;">We collect information you provide directly, such as your name, email, shipping address, and order history, along with usage data to improve our services.</p>
+    <h3 class="serif" style="color:var(--text); font-size:19px; margin:26px 0 10px;">How We Use It</h3>
+    <p style="margin-bottom:18px;">Your information is used to process orders, personalize recommendations, send order updates, and — with consent — marketing communications you can unsubscribe from at any time.</p>
+    <h3 class="serif" style="color:var(--text); font-size:19px; margin:26px 0 10px;">Data Security</h3>
+    <p style="margin-bottom:18px;">We employ industry-standard encryption and access controls. Payment details are never stored on our servers in this demo environment.</p>
+    <h3 class="serif" style="color:var(--text); font-size:19px; margin:26px 0 10px;">Your Rights</h3>
+    <p>You may request access to, correction of, or deletion of your personal data at any time by contacting concierge@kyro.com.</p>
+  </section>`;
+}
+function pageTerms(){
+  return `
+  <section class="page-hero container"><span class="eyebrow">📄 Legal</span><h1>Terms &amp; Conditions</h1><p class="breadcrumb"><a href="#/" data-route>Home</a> / Terms</p></section>
+  <section class="container" style="max-width:760px; color:var(--text-dim); line-height:1.85; font-size:14.5px;">
+    <h3 class="serif" style="color:var(--text); font-size:19px; margin-bottom:10px;">1. Acceptance of Terms</h3>
+    <p style="margin-bottom:18px;">By accessing KYRO, you agree to be bound by these Terms &amp; Conditions and our Privacy Policy.</p>
+    <h3 class="serif" style="color:var(--text); font-size:19px; margin-bottom:10px;">2. Orders &amp; Payment</h3>
+    <p style="margin-bottom:18px;">All prices are listed in USD. This is a demonstration storefront — no real payments are processed regardless of the method selected at checkout.</p>
+    <h3 class="serif" style="color:var(--text); font-size:19px; margin-bottom:10px;">3. Shipping &amp; Returns</h3>
+    <p style="margin-bottom:18px;">Shipping timelines are estimates. Items may be returned within 30 days in original condition for a full refund.</p>
+    <h3 class="serif" style="color:var(--text); font-size:19px; margin-bottom:10px;">4. Intellectual Property</h3>
+    <p style="margin-bottom:18px;">All content, branding, and imagery on KYRO are property of KYRO Atelier and may not be reproduced without permission.</p>
+    <h3 class="serif" style="color:var(--text); font-size:19px; margin-bottom:10px;">5. Limitation of Liability</h3>
+    <p>KYRO is not liable for indirect or consequential damages arising from use of this site.</p>
+  </section>`;
+}
+
+/* ======================================================================
+   AUTH — signup / login / forgot password (modals)
+====================================================================== */
+function openModal(html, wide){
+  document.getElementById('modalBox').className = 'modal-box glass-strong' + (wide?' wide':'');
+  document.getElementById('modalBox').innerHTML = html;
+  document.getElementById('modalRoot').classList.add('open');
+}
+function closeModal(){ document.getElementById('modalRoot').classList.remove('open'); }
+
+function modalLogin(){
+  return `
+  <button class="modal-close" data-action="close-modal">✕</button>
+  <span class="eyebrow">Members Only</span>
+  <h2 class="serif" style="font-size:28px; margin:8px 0 22px;">Welcome Back</h2>
+  <div class="field"><label>Email</label><input id="loginEmail" type="email" placeholder="demo@kyro.com" value="demo@kyro.com"></div>
+  <div class="field"><label>Password</label><input id="loginPass" type="password" placeholder="••••••••" value="demo1234"></div>
+  <button class="btn btn-gold btn-full" data-action="do-login">Login</button>
+  <p style="text-align:center; margin-top:16px; font-size:13px; color:var(--dimmer);">
+    <a class="link-btn" data-action="open-forgot">Forgot password?</a>
+  </p>
+  <hr class="hr">
+  <p style="text-align:center; font-size:13px; color:var(--dimmer);">New to KYRO? <a class="link-btn" data-action="open-signup">Create an account</a></p>
+  <p style="text-align:center; font-size:11px; color:var(--dimmer); margin-top:14px;">Demo login prefilled — just click Login</p>`;
+}
+function modalSignup(){
+  return `
+  <button class="modal-close" data-action="close-modal">✕</button>
+  <span class="eyebrow">Join KYRO</span>
+  <h2 class="serif" style="font-size:28px; margin:8px 0 22px;">Create Account</h2>
+  <div class="field"><label>Full Name</label><input id="suName" placeholder="Your name"></div>
+  <div class="field"><label>Email</label><input id="suEmail" type="email" placeholder="you@email.com"></div>
+  <div class="field"><label>Password</label><input id="suPass" type="password" placeholder="Min 6 characters"></div>
+  <button class="btn btn-gold btn-full" data-action="do-signup">Sign Up</button>
+  <p style="text-align:center; margin-top:16px; font-size:13px; color:var(--dimmer);">Already a member? <a class="link-btn" data-action="open-login">Login</a></p>`;
+}
+function modalForgot(){
+  return `
+  <button class="modal-close" data-action="close-modal">✕</button>
+  <span class="eyebrow">Account Recovery</span>
+  <h2 class="serif" style="font-size:26px; margin:8px 0 22px;">Reset Password</h2>
+  <div class="field"><label>Email</label><input id="forgotEmail" type="email" placeholder="you@email.com"></div>
+  <button class="btn btn-gold btn-full" data-action="do-forgot">Send Reset Link</button>
+  <p style="text-align:center; margin-top:16px; font-size:13px; color:var(--dimmer);"><a class="link-btn" data-action="open-login">Back to Login</a></p>`;
+}
+function modalAdminLogin(){
+  return `
+  <button class="modal-close" data-action="close-modal">✕</button>
+  <span class="eyebrow">🔒 Secure Access</span>
+  <h2 class="serif" style="font-size:26px; margin:8px 0 22px;">Admin Login</h2>
+  <div class="field"><label>Admin Email</label><input id="adminEmail" value="admin@kyro.com"></div>
+  <div class="field"><label>Password</label><input id="adminPass" type="password" value="admin123"></div>
+  <button class="btn btn-blue btn-full" data-action="do-admin-login">Login as Admin</button>
+  <p style="text-align:center; font-size:11px; color:var(--dimmer); margin-top:14px;">Demo credentials prefilled</p>`;
+}
+function modalAccountMenu(){
+  if(state.currentUser){
+    return `
+    <button class="modal-close" data-action="close-modal">✕</button>
+    <div style="text-align:center; margin-bottom:20px;"><div class="avatar" style="width:60px;height:60px;font-size:22px;margin:0 auto 12px;">${state.currentUser.name[0]}</div><b>${state.currentUser.name}</b><p style="font-size:12px; color:var(--dimmer);">${state.currentUser.email}</p></div>
+    <button class="btn btn-outline btn-full" style="margin-bottom:10px;" data-action="go-close" data-route="/dashboard">👤 My Dashboard</button>
+    <button class="btn btn-outline btn-full" style="margin-bottom:10px;" data-action="go-close" data-route="/track-order">📦 Order History</button>
+    <button class="btn btn-outline btn-full" data-action="do-logout">🚪 Logout</button>`;
+  }
+  return `
+  <button class="modal-close" data-action="close-modal">✕</button>
+  <span class="eyebrow">Account</span>
+  <h2 class="serif" style="font-size:26px; margin:8px 0 22px;">Sign In to KYRO</h2>
+  <button class="btn btn-gold btn-full" style="margin-bottom:12px;" data-action="open-login">Login</button>
+  <button class="btn btn-outline btn-full" style="margin-bottom:12px;" data-action="open-signup">Create Account</button>
+  <hr class="hr">
+  <button class="btn btn-ghost btn-full" data-action="open-admin-login">🔒 Admin Portal</button>`;
+}
+function modalSearch(){
+  return `
+  <button class="modal-close" data-action="close-modal">✕</button>
+  <span class="eyebrow">🔍 Smart Search</span>
+  <h2 class="serif" style="font-size:24px; margin:8px 0 18px;">Find Your Piece</h2>
+  <input id="smartSearchInput" placeholder="Search watches, bags, jewelry..." style="width:100%; padding:14px 16px; border:1px solid var(--border); border-radius:12px; font-size:15px; margin-bottom:16px;" autofocus>
+  <div id="smartSearchResults" style="max-height:340px; overflow-y:auto;"></div>`;
+}
+
+/* ======================================================================
+   DASHBOARD (user)
+====================================================================== */
+let dashTab = 'overview';
+function pageDashboard(){
+  if(!state.currentUser){
+    return `<section class="container" style="padding:100px 0; text-align:center;">
+      <div style="font-size:48px;">🔒</div>
+      <h2 class="serif" style="font-size:26px; margin:16px 0;">Please login to view your dashboard</h2>
+      <button class="btn btn-gold" data-action="open-login">Login</button>
+    </section>`;
+  }
+  const u = state.currentUser;
+  const tabs = [['overview','Overview'],['profile','Edit Profile'],['password','Change Password'],['orders','Order History'],['notifications','Notifications']];
+  return `
+  <section class="page-hero container"><span class="eyebrow">👤 Account</span><h1>My Dashboard</h1><p class="breadcrumb"><a href="#/" data-route>Home</a> / Dashboard</p></section>
+  <section class="container">
+    <div class="tabs">${tabs.map(([id,label])=>`<span class="tab-btn ${dashTab===id?'active':''}" data-action="dash-tab" data-t="${id}">${label}</span>`).join('')}</div>
+    ${dashTab==='overview' ? `
+      <div class="grid g4" style="margin-bottom:10px;">
+        <div class="glass stat-card"><div class="n">${state.orders.length}</div><div class="l">Total Orders</div></div>
+        <div class="glass stat-card"><div class="n">${state.wishlist.length}</div><div class="l">Wishlist Items</div></div>
+        <div class="glass stat-card"><div class="n">${fmt(state.orders.reduce((s,o)=>s+o.total,0))}</div><div class="l">Lifetime Spend</div></div>
+        <div class="glass stat-card"><div class="n">${state.notifications.filter(n=>!n.read).length}</div><div class="l">Unread Alerts</div></div>
+      </div>
+      <div class="glass" style="padding:24px; border-radius:16px; margin-top:24px;">
+        <h3 class="serif" style="font-size:19px; margin-bottom:6px;">Welcome back, ${u.name.split(' ')[0]}</h3>
+        <p style="color:var(--dimmer); font-size:13px;">Member since ${u.joined}</p>
+      </div>` : ''}
+    ${dashTab==='profile' ? `
+      <div class="glass" style="padding:26px; border-radius:16px; max-width:520px;">
+        <div class="field"><label>Full Name</label><input id="editName" value="${u.name}"></div>
+        <div class="field"><label>Email</label><input id="editEmail" value="${u.email}"></div>
+        <button class="btn btn-gold" data-action="save-profile">Save Changes</button>
+      </div>` : ''}
+    ${dashTab==='password' ? `
+      <div class="glass" style="padding:26px; border-radius:16px; max-width:520px;">
+        <div class="field"><label>Current Password</label><input type="password"></div>
+        <div class="field"><label>New Password</label><input type="password" id="newPassInput"></div>
+        <div class="field"><label>Confirm New Password</label><input type="password"></div>
+        <button class="btn btn-gold" data-action="save-password">Update Password</button>
+      </div>` : ''}
+    ${dashTab==='orders' ? (state.orders.length ? state.orders.slice().reverse().map(orderTrackCard).join('') : `<div class="empty-state"><div class="big">📦</div><p>No orders yet.</p></div>`) : ''}
+    ${dashTab==='notifications' ? `
+      <div class="glass" style="border-radius:16px; padding:6px 20px;">
+        ${state.notifications.map(n=>`
+        <div style="padding:16px 0; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; gap:12px;">
+          <div><p style="font-size:13.5px; ${n.read?'color:var(--dimmer);':''}">${n.text}</p><span style="font-size:11px; color:var(--dimmer);">${n.date}</span></div>
+          ${!n.read?'<span class="pill pill-gold">New</span>':''}
+        </div>`).join('')}
+      </div>` : ''}
+  </section>`;
+}
+
+/* ======================================================================
+   ADMIN
+====================================================================== */
+let adminTab = 'dashboard';
+function pageAdmin(){
+  if(!state.isAdmin){
+    return `<section class="container" style="padding:100px 0; text-align:center;">
+      <div style="font-size:48px;">🔒</div>
+      <h2 class="serif" style="font-size:26px; margin:16px 0;">Secure Admin Access</h2>
+      <p style="color:var(--dimmer); margin-bottom:20px;">Please authenticate to manage the KYRO storefront.</p>
+      <button class="btn btn-blue" data-action="open-admin-login">Admin Login</button>
+    </section>`;
+  }
+  const tabs = [['dashboard','Dashboard'],['products','Products'],['users','Users'],['orders','Orders'],['analytics','Analytics'],['inventory','Inventory']];
+  return `
+  <section class="page-hero container"><span class="eyebrow">🔐 Admin Portal</span><h1>Admin Dashboard</h1><p class="breadcrumb"><a href="#/" data-route>Home</a> / Admin</p></section>
+  <section class="container">
+    <div style="display:flex; justify-content:flex-end; margin-bottom:-10px;"><button class="btn btn-ghost btn-sm" data-action="do-admin-logout">🚪 Logout Admin</button></div>
+    <div class="tabs">${tabs.map(([id,label])=>`<span class="tab-btn ${adminTab===id?'active':''}" data-action="admin-tab" data-t="${id}">${label}</span>`).join('')}</div>
+    ${adminTab==='dashboard' ? adminDashboardTab() : ''}
+    ${adminTab==='products' ? adminProductsTab() : ''}
+    ${adminTab==='users' ? adminUsersTab() : ''}
+    ${adminTab==='orders' ? adminOrdersTab() : ''}
+    ${adminTab==='analytics' ? adminAnalyticsTab() : ''}
+    ${adminTab==='inventory' ? adminInventoryTab() : ''}
+  </section>`;
+}
+function adminDashboardTab(){
+  const revenue = state.orders.reduce((s,o)=>s+o.total,0);
+  return `
+  <div class="grid g4">
+    <div class="glass stat-card"><div class="n">${PRODUCTS.length}</div><div class="l">Total Products</div></div>
+    <div class="glass stat-card"><div class="n">${USERS.length}</div><div class="l">Registered Users</div></div>
+    <div class="glass stat-card"><div class="n">${state.orders.length}</div><div class="l">Orders Placed</div></div>
+    <div class="glass stat-card"><div class="n">${fmt(revenue)}</div><div class="l">Total Revenue</div></div>
+  </div>
+  <div class="glass" style="padding:24px; border-radius:16px; margin-top:24px;">
+    <h3 class="serif" style="font-size:18px; margin-bottom:14px;">Low Stock Alerts</h3>
+    ${PRODUCTS.filter(p=>p.stock<=6).map(p=>`<div class="row-between"><span>${p.name}</span><b style="color:#ffb35a;">${p.stock} left</b></div>`).join('') || '<p style="color:var(--dimmer);">All products well stocked.</p>'}
+  </div>`;
+}
+function adminProductsTab(){
+  return `
+  <div style="display:flex; justify-content:flex-end; margin-bottom:16px;"><button class="btn btn-gold btn-sm" data-action="admin-add-product">+ Add Product</button></div>
+  <div class="glass" style="border-radius:16px; overflow-x:auto;">
+  <table>
+    <thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Tags</th><th></th></tr></thead>
+    <tbody>
+      ${PRODUCTS.map(p=>`
+      <tr>
+        <td style="display:flex; align-items:center; gap:10px;"><img src="${p.images[0]}" style="width:36px;height:40px;object-fit:cover;border-radius:6px;">${p.name}</td>
+        <td>${(CATEGORIES.find(c=>c.id===p.category)||{}).name}</td>
+        <td class="mono">${fmt(p.price)}</td>
+        <td>${p.stock}</td>
+        <td>${p.tags.map(t=>`<span class="pill pill-gold" style="margin-right:4px;">${t}</span>`).join('')}</td>
+        <td style="white-space:nowrap;">
+          <button class="btn btn-outline btn-sm" data-action="admin-edit-product" data-id="${p.id}">Edit</button>
+          <button class="btn btn-sm" style="color:var(--danger); border:1px solid var(--border);" data-action="admin-delete-product" data-id="${p.id}">Delete</button>
+        </td>
+      </tr>`).join('')}
+    </tbody>
+  </table></div>`;
+}
+function adminUsersTab(){
+  return `
+  <div class="glass" style="border-radius:16px; overflow-x:auto;">
+  <table>
+    <thead><tr><th>Name</th><th>Email</th><th>Joined</th><th>Orders</th><th></th></tr></thead>
+    <tbody>
+      ${USERS.map(u=>`
+      <tr><td>${u.name}</td><td>${u.email}</td><td>${u.joined}</td><td>${state.orders.filter(o=>o.userEmail===u.email).length}</td>
+      <td><button class="btn btn-sm" style="color:var(--danger); border:1px solid var(--border);" data-action="admin-delete-user" data-email="${u.email}">Remove</button></td></tr>`).join('')}
+    </tbody>
+  </table></div>`;
+}
+function adminOrdersTab(){
+  const statuses = ['Placed','Processing','Shipped','Out for Delivery','Delivered'];
+  return `
+  <div class="glass" style="border-radius:16px; overflow-x:auto;">
+  <table>
+    <thead><tr><th>Order ID</th><th>Date</th><th>Items</th><th>Total</th><th>Status</th></tr></thead>
+    <tbody>
+      ${state.orders.length ? state.orders.slice().reverse().map(o=>`
+      <tr><td class="mono">${o.id}</td><td>${o.date}</td><td>${o.items.length}</td><td class="mono">${fmt(o.total)}</td>
+      <td><select data-action="admin-update-status" data-id="${o.id}" style="border:1px solid var(--border); border-radius:8px; padding:6px 8px;">
+        ${statuses.map(s=>`<option ${o.status===s?'selected':''}>${s}</option>`).join('')}
+      </select></td></tr>`).join('') : `<tr><td colspan="5" style="text-align:center; color:var(--dimmer); padding:30px;">No orders yet</td></tr>`}
+    </tbody>
+  </table></div>`;
+}
+function adminAnalyticsTab(){
+  const byCategory = CATEGORIES.map(c=>({c, n:PRODUCTS.filter(p=>p.category===c.id).length}));
+  const maxN = Math.max(...byCategory.map(b=>b.n),1);
+  return `
+  <div class="glass" style="padding:28px; border-radius:16px;">
+    <h3 class="serif" style="font-size:18px; margin-bottom:20px;">Products by Category</h3>
+    ${byCategory.map(b=>`
+      <div style="margin-bottom:14px;">
+        <div class="row-between" style="margin-bottom:4px;"><span>${b.c.emoji} ${b.c.name}</span><b>${b.n}</b></div>
+        <div style="height:8px; background:var(--border); border-radius:6px; overflow:hidden;"><div style="height:100%; width:${(b.n/maxN)*100}%; background:linear-gradient(90deg,var(--blue),var(--gold));"></div></div>
+      </div>`).join('')}
+  </div>
+  <div class="grid g3" style="margin-top:24px;">
+    <div class="glass stat-card"><div class="n">${fmt(state.orders.reduce((s,o)=>s+o.total,0))}</div><div class="l">Sales (session)</div></div>
+    <div class="glass stat-card"><div class="n">${state.orders.length ? fmt(state.orders.reduce((s,o)=>s+o.total,0)/state.orders.length):'$0'}</div><div class="l">Avg Order Value</div></div>
+    <div class="glass stat-card"><div class="n">${PRODUCTS.filter(p=>p.tags.includes('trending')).length}</div><div class="l">Trending SKUs</div></div>
+  </div>`;
+}
+function adminInventoryTab(){
+  return `
+  <div class="glass" style="border-radius:16px; overflow-x:auto;">
+  <table>
+    <thead><tr><th>Product</th><th>Stock</th><th>Status</th><th>Adjust</th></tr></thead>
+    <tbody>
+      ${PRODUCTS.map(p=>`
+      <tr><td>${p.name}</td><td class="mono">${p.stock}</td>
+      <td><span class="status-dot" style="color:${p.stock>10?'var(--success)':p.stock>0?'#ffb35a':'var(--danger)'};">${p.stock>10?'In Stock':p.stock>0?'Low Stock':'Out of Stock'}</span></td>
+      <td><button class="btn btn-outline btn-sm" data-action="admin-stock" data-id="${p.id}" data-d="-1">−</button>
+      <button class="btn btn-outline btn-sm" data-action="admin-stock" data-id="${p.id}" data-d="1">+</button></td></tr>`).join('')}
+    </tbody>
+  </table></div>`;
+}
+function modalProductForm(prod){
+  const isEdit = !!prod;
+  return `
+  <button class="modal-close" data-action="close-modal">✕</button>
+  <h2 class="serif" style="font-size:24px; margin-bottom:18px;">${isEdit?'Edit Product':'Add Product'}</h2>
+  <div class="field"><label>Name</label><input id="pf_name" value="${prod?prod.name:''}"></div>
+  <div class="form-2col">
+    <div class="field"><label>Category</label><select id="pf_cat">${CATEGORIES.map(c=>`<option value="${c.id}" ${prod&&prod.category===c.id?'selected':''}>${c.name}</option>`).join('')}</select></div>
+    <div class="field"><label>Price ($)</label><input id="pf_price" type="number" value="${prod?prod.price:''}"></div>
+  </div>
+  <div class="form-2col">
+    <div class="field"><label>Stock</label><input id="pf_stock" type="number" value="${prod?prod.stock:10}"></div>
+    <div class="field"><label>Image URL</label><input id="pf_img" value="${prod?prod.images[0]:'https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=900'}"></div>
+  </div>
+  <div class="field"><label>Description</label><textarea id="pf_desc" rows="3">${prod?prod.desc:''}</textarea></div>
+  <button class="btn btn-gold btn-full" data-action="admin-save-product" data-id="${prod?prod.id:''}">${isEdit?'Save Changes':'Add Product'}</button>`;
+}
+
+/* ======================================================================
+   EVENT DELEGATION
+====================================================================== */
+document.addEventListener('click', function(e){
+  const t = e.target.closest('[data-action]');
+  if(!t) return;
+  const action = t.dataset.action;
+  const id = t.dataset.id;
+
+  if(action==='go'){ navigate(t.dataset.route); }
+  else if(action==='go-close'){ navigate(t.dataset.route); closeModal(); }
+  else if(action==='toggle-cart'){ document.getElementById('cartDrawer').classList.toggle('open'); document.getElementById('cartOverlay').classList.toggle('open'); renderCartDrawer(); }
+  else if(action==='toggle-mobile'){ document.getElementById('mobileNav').classList.toggle('open'); }
+  else if(action==='account-menu'){ openModal(modalAccountMenu()); }
+  else if(action==='open-search'){ openModal(modalSearch()); document.getElementById('smartSearchInput').focus(); }
+  else if(action==='open-login'){ openModal(modalLogin()); }
+  else if(action==='open-signup'){ openModal(modalSignup()); }
+  else if(action==='open-forgot'){ openModal(modalForgot()); }
+  else if(action==='open-admin-login'){ openModal(modalAdminLogin()); }
+  else if(action==='close-modal'){ closeModal(); }
+
+  else if(action==='toggle-wish'){
+    if(state.wishlist.includes(id)){ state.wishlist = state.wishlist.filter(x=>x!==id); toast('Removed from wishlist'); }
+    else { state.wishlist.push(id); toast('Added to wishlist ❤️','success'); }
+    updateBadges(); render();
+  }
+  else if(action==='quick-add'){
+    const p = findProduct(id);
+    addToCart(id, p.sizes[0], p.colors[0], 1);
+    toast(p.name+' added to bag','success');
+  }
+  else if(action==='add-to-cart'){
+    const p = findProduct(id);
+    addToCart(id, selectedSize, selectedColor, 1);
+    toast(p.name+' added to bag','success');
+  }
+  else if(action==='pick-size'){ selectedSize = t.dataset.s; render(); }
+  else if(action==='pick-color'){ selectedColor = t.dataset.c; render(); }
+  else if(action==='set-zoom'){ state.zoomImgIndex = parseInt(t.dataset.i); render(); }
+
+  else if(action==='inc-qty' || action==='dec-qty'){
+    const [pid,size,color] = t.dataset.key.split('|');
+    const item = state.cart.find(c=>c.id===pid && c.size===size && c.color===color && !c.saved);
+    if(item){ item.qty += action==='inc-qty'?1:-1; if(item.qty<=0) state.cart = state.cart.filter(c=>c!==item); }
+    updateBadges(); renderCartDrawer(); if(state.route==='/cart') render();
+  }
+  else if(action==='remove-cart'){
+    const [pid,size,color] = t.dataset.key.split('|');
+    state.cart = state.cart.filter(c=>!(c.id===pid && c.size===size && c.color===color));
+    updateBadges(); renderCartDrawer(); if(state.route==='/cart') render(); toast('Removed from bag');
+  }
+  else if(action==='save-later'){
+    const [pid,size,color] = t.dataset.key.split('|');
+    const item = state.cart.find(c=>c.id===pid && c.size===size && c.color===color);
+    if(item) item.saved = true;
+    updateBadges(); renderCartDrawer(); if(state.route==='/cart') render(); toast('Saved for later');
+  }
+  else if(action==='move-to-cart'){
+    const [pid,size,color] = t.dataset.key.split('|');
+    const item = state.cart.find(c=>c.id===pid && c.size===size && c.color===color);
+    if(item) item.saved = false;
+    updateBadges(); renderCartDrawer(); if(state.route==='/cart') render(); toast('Moved to bag');
+  }
+  else if(action==='apply-coupon'){
+    const code = (document.getElementById('couponInput')||{}).value?.trim().toUpperCase();
+    const cp = COUPONS.find(c=>c.code===code);
+    if(cp){ state.appliedCoupon = code; toast('Coupon applied: '+cp.desc,'success'); }
+    else { toast('Invalid coupon code','error'); }
+    render();
+  }
+  else if(action==='go-checkout'){ document.getElementById('cartDrawer').classList.remove('open'); document.getElementById('cartOverlay').classList.remove('open'); navigate('/checkout'); }
+
+  else if(action==='checkout-next-1'){
+    checkoutData.address = {
+      name: val('addr_name'), phone: val('addr_phone'), street: val('addr_street'),
+      city: val('addr_city'), zip: val('addr_zip'), country: val('addr_country')
+    };
+    if(!checkoutData.address.name || !checkoutData.address.street){ toast('Please fill in your name and address','error'); return; }
+    checkoutStep = 2; render();
+  }
+  else if(action==='checkout-back'){ checkoutStep = Math.max(1, checkoutStep-1); render(); }
+  else if(action==='pick-payment'){ checkoutData.payment = t.dataset.p; render(); }
+  else if(action==='checkout-next-2'){ checkoutStep = 3; render(); }
+  else if(action==='place-order'){ placeOrder(); }
+
+  else if(action==='track-order-btn'){
+    const val_ = document.getElementById('trackInput').value.trim();
+    const found = state.orders.find(o=>o.id.toLowerCase()===val_.toLowerCase());
+    document.getElementById('trackResult').innerHTML = found ? orderTrackCard(found) : `<div class="empty-state"><div class="big">❓</div><p>No order found with that ID.</p></div>`;
+  }
+
+  else if(action==='toggle-faq'){ t.classList.toggle('open'); }
+
+  else if(action==='do-login'){
+    const email = val('loginEmail'), pass = val('loginPass');
+    const u = USERS.find(u=>u.email===email && u.password===pass);
+    if(u){ state.currentUser = u; closeModal(); toast('Welcome back, '+u.name.split(' ')[0]+'!','success'); render(); }
+    else toast('Invalid email or password','error');
+  }
+  else if(action==='do-signup'){
+    const name=val('suName'), email=val('suEmail'), pass=val('suPass');
+    if(!name||!email||pass.length<6){ toast('Please fill all fields (password min 6 chars)','error'); return; }
+    if(USERS.find(u=>u.email===email)){ toast('Account already exists','error'); return; }
+    const u = {name,email,password:pass,joined:new Date().toISOString().slice(0,10)};
+    USERS.push(u); state.currentUser = u; closeModal(); toast('Account created — welcome to KYRO!','success'); render();
+  }
+  else if(action==='do-forgot'){
+    const email = val('forgotEmail');
+    if(!email){ toast('Enter your email','error'); return; }
+    toast('Password reset link sent to '+email,'success'); closeModal();
+  }
+  else if(action==='do-logout'){ state.currentUser=null; closeModal(); toast('Logged out'); render(); }
+  else if(action==='do-admin-login'){
+    const email=val('adminEmail'), pass=val('adminPass');
+    if(email===ADMIN_CRED.email && pass===ADMIN_CRED.password){ state.isAdmin=true; closeModal(); toast('Admin access granted','success'); navigate('/admin'); }
+    else toast('Invalid admin credentials','error');
+  }
+  else if(action==='do-admin-logout'){ state.isAdmin=false; toast('Admin logged out'); navigate('/'); }
+
+  else if(action==='dash-tab'){ dashTab = t.dataset.t; render(); }
+  else if(action==='save-profile'){
+    state.currentUser.name = val('editName'); state.currentUser.email = val('editEmail');
+    toast('Profile updated','success'); render();
+  }
+  else if(action==='save-password'){
+    const np = val('newPassInput');
+    if(np.length<6){ toast('Password must be at least 6 characters','error'); return; }
+    state.currentUser.password = np; toast('Password changed successfully','success'); render();
+  }
+
+  else if(action==='admin-tab'){ adminTab = t.dataset.t; render(); }
+  else if(action==='admin-add-product'){ openModal(modalProductForm(null)); }
+  else if(action==='admin-edit-product'){ openModal(modalProductForm(findProduct(id))); }
+  else if(action==='admin-delete-product'){
+    PRODUCTS = PRODUCTS.filter(p=>p.id!==id); toast('Product deleted'); render();
+  }
+  else if(action==='admin-save-product'){
+    const name=val('pf_name'), cat=val('pf_cat'), price=parseFloat(val('pf_price'))||0, stock=parseInt(val('pf_stock'))||0, img=val('pf_img'), desc=val('pf_desc');
+    if(!name){ toast('Product name required','error'); return; }
+    if(id){ const p=findProduct(id); p.name=name; p.category=cat; p.price=price; p.stock=stock; p.images[0]=img; p.desc=desc; toast('Product updated','success'); }
+    else { PRODUCTS.push({id:uid('p'), name, category:cat, price, orig:price, stock, tags:['new'], images:[img,img,img], colors:['#111'], sizes:['One Size'], desc, reviews:[]}); toast('Product added','success'); }
+    closeModal(); render();
+  }
+  else if(action==='admin-delete-user'){
+    USERS = USERS.filter(u=>u.email!==t.dataset.email); toast('User removed'); render();
+  }
+  else if(action==='admin-update-status'){} // handled in change listener
+  else if(action==='admin-stock'){
+    const p = findProduct(id); const d = parseInt(t.dataset.d);
+    p.stock = Math.max(0, p.stock+d); render();
+  }
+
+  else if(action==='subscribe'){
+    const email = document.getElementById('newsletterEmail').value.trim();
+    if(!email){ toast('Please enter an email','error'); return; }
+    document.getElementById('newsletterEmail').value='';
+    toast('Subscribed! Watch for private drops 🥂','success');
+  }
+  else if(action==='send-contact'){ toast('Message sent — we\'ll reply within 24h','success'); }
+
+  else if(action==='submit-review'){
+    const stars_ = document.querySelectorAll('#reviewStars span.on').length;
+    const comment = val('reviewComment');
+    if(!stars_ || !comment.trim()){ toast('Please add a rating and comment','error'); return; }
+    const p = findProduct(id);
+    p.reviews.push({user: state.currentUser?state.currentUser.name:'Guest', rating:stars_, comment, date:new Date().toISOString().slice(0,10)});
+    toast('Review submitted — thank you!','success'); render();
+  }
+});
+
+// star input hover/click
+document.addEventListener('click', function(e){
+  const s = e.target.closest('#reviewStars span');
+  if(!s) return;
+  const n = parseInt(s.dataset.n);
+  document.querySelectorAll('#reviewStars span').forEach((el,i)=> el.classList.toggle('on', i<n));
+  document.getElementById('reviewStars').dataset.value = n;
+});
+
+// theme toggle buttons
+document.addEventListener('click', function(e){
+  const b = e.target.closest('[data-theme-btn]');
+  if(!b) return;
+  setTheme(b.dataset.themeBtn);
+});
+function setTheme(mode){
+  state.theme = mode;
+  document.documentElement.setAttribute('data-theme', mode);
+  document.querySelectorAll('[data-theme-btn]').forEach(btn=>btn.classList.toggle('active', btn.dataset.themeBtn===mode));
+}
+
+// change / input events (selects, filters, search)
+document.addEventListener('change', function(e){
+  const el = e.target;
+  if(el.id==='shopCat'){ state.productFilter.cat = el.value; render(); }
+  else if(el.id==='shopSort'){ state.productFilter.sort = el.value; render(); }
+  else if(el.dataset.action==='admin-update-status'){
+    const o = state.orders.find(o=>o.id===el.dataset.id);
+    if(o){ o.status = el.value; toast('Order status updated','success'); }
+  }
+});
+document.addEventListener('input', function(e){
+  const el = e.target;
+  if(el.id==='shopSearch'){ state.productFilter.search = el.value; debounceRender(); }
+  else if(el.id==='shopMaxPrice'){ state.productFilter.maxPrice = parseInt(el.value); document.getElementById('maxPriceLabel').textContent = fmt(el.value); debounceRender(); }
+  else if(el.id==='smartSearchInput'){ renderSmartSearch(el.value); }
+});
+let debounceTimer;
+function debounceRender(){ clearTimeout(debounceTimer); debounceTimer = setTimeout(render, 350); }
+
+function renderSmartSearch(q){
+  const box = document.getElementById('smartSearchResults');
+  if(!q.trim()){ box.innerHTML = '<p style="color:var(--dimmer); font-size:13px; text-align:center; padding:20px;">Start typing to search across all products...</p>'; return; }
+  const results = PRODUCTS.filter(p=>p.name.toLowerCase().includes(q.toLowerCase()) || p.category.includes(q.toLowerCase()));
+  box.innerHTML = results.length ? results.map(p=>`
+    <div style="display:flex; gap:12px; padding:10px 4px; border-bottom:1px solid var(--border); cursor:pointer;" data-action="go-close" data-route="/product/${p.id}">
+      <img src="${p.images[0]}" style="width:50px;height:56px;object-fit:cover;border-radius:8px;">
+      <div><b style="font-size:14px;">${p.name}</b><div class="mono" style="color:var(--gold-2); font-size:12.5px;">${fmt(p.price)}</div></div>
+    </div>`).join('') : '<p style="color:var(--dimmer); font-size:13px; text-align:center; padding:20px;">No products found.</p>';
+}
+
+/* ======================================================================
+   HELPERS
+====================================================================== */
+function val(id){ const el = document.getElementById(id); return el ? el.value : ''; }
+function addToCart(id, size, color, qty){
+  const existing = state.cart.find(c=>c.id===id && c.size===size && c.color===color && !c.saved);
+  if(existing) existing.qty += qty;
+  else state.cart.push({id, size, color, qty, saved:false});
+  updateBadges();
+}
+function updateBadges(){
+  const cartCount = state.cart.filter(c=>!c.saved).reduce((s,c)=>s+c.qty,0);
+  const wb = document.getElementById('wishBadge'), cb = document.getElementById('cartBadge');
+  if(wb){ wb.textContent = state.wishlist.length; wb.style.display = state.wishlist.length ? 'flex':'none'; }
+  if(cb){ cb.textContent = cartCount; cb.style.display = cartCount ? 'flex':'none'; }
+}
+function placeOrder(){
+  const btn = document.getElementById('placeOrderBtn');
+  if(btn){ btn.innerHTML = '<span class="spinner"></span> Processing...'; btn.disabled = true; }
+  setTimeout(()=>{
+    const active = state.cart.filter(c=>!c.saved);
+    const t = cartTotals();
+    const order = {
+      id: uid('KYRO'),
+      items: active.map(c=>({id:c.id, qty:c.qty, size:c.size, color:c.color})),
+      total: t.total, status:'Placed', address: checkoutData.address, payment: checkoutData.payment,
+      date: new Date().toISOString().slice(0,10),
+      userEmail: state.currentUser ? state.currentUser.email : 'guest'
+    };
+    state.orders.push(order);
+    state.cart = state.cart.filter(c=>c.saved);
+    state.appliedCoupon = null;
+    checkoutStep = 1; checkoutData = {address:{}, payment:'cod'};
+    updateBadges();
+    navigate('/order-success/'+order.id);
+  }, 1400);
+}
+function bindDynamicWidgets(){
+  // zoom effect
+  const zoomBox = document.getElementById('zoomBox');
+  if(zoomBox){
+    const img = document.getElementById('zoomImg');
+    zoomBox.addEventListener('mousemove', (e)=>{
+      const r = zoomBox.getBoundingClientRect();
+      const x = ((e.clientX-r.left)/r.width)*100;
+      const y = ((e.clientY-r.top)/r.height)*100;
+      img.style.transformOrigin = x+'% '+y+'%';
+      img.style.transform = 'scale(1.9)';
+    });
+    zoomBox.addEventListener('mouseleave', ()=>{ img.style.transform='scale(1)'; });
+  }
+}
+
+/* ======================================================================
+   BOOT SEQUENCE
+====================================================================== */
+window.addEventListener('load', function(){
+  setTimeout(function(){
+    document.getElementById('loader').classList.add('hide');
+    const app = document.getElementById('app');
+    app.classList.add('enter');
+    render();
+  }, 4000);
+});
+// safety: render immediately behind the loader so content is ready
+render();
+</script>
+</body>
+</html>
